@@ -457,6 +457,141 @@ html{scroll-padding-top:72px;}
 .dm-lists li{font-size:12px;color:var(--text2);line-height:1.55;padding:6px 0;border-bottom:1px solid rgba(37,48,80,.5);}
 .dm-lists li:last-child{border-bottom:none;}
 .dm-lists li strong{color:var(--text);}
+
+/* LIVE DESK */
+#live .section-header{margin-bottom:30px;}
+.lv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:8px;}
+.lv-status{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;color:var(--text2);letter-spacing:.04em;white-space:nowrap;}
+.lv-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);flex:none;}
+.lv-status.on .lv-dot{background:var(--teal);animation:lvPulse 2s infinite;}
+.lv-status.off .lv-dot{background:var(--red);}
+@keyframes lvPulse{0%{box-shadow:0 0 0 0 rgba(0,201,167,.55);}70%{box-shadow:0 0 0 8px rgba(0,201,167,0);}100%{box-shadow:0 0 0 0 rgba(0,201,167,0);}}
+@keyframes lvSpin{to{transform:rotate(360deg);}}
+@keyframes lvShim{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.lv-search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--navy);border:1px solid var(--border);border-radius:6px;padding:0 12px;transition:.2s;}
+.lv-search:focus-within{border-color:var(--amber);}
+.lv-search span{color:var(--text3);font-size:15px;}
+.lv-search input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--text);font:400 13px var(--sans);padding:10px 0;}
+.lv-search input::placeholder{color:var(--text3);}
+.lv-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.lv-btn{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border-radius:5px;border:1px solid var(--border);background:var(--navy2);color:var(--text2);cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.2;}
+.lv-btn:hover{border-color:var(--amber);color:var(--amber);}
+.lv-btn-pri{background:var(--amber);color:var(--navy);border-color:var(--amber);}
+.lv-btn-pri:hover{background:var(--amber2);border-color:var(--amber2);color:var(--navy);}
+.lv-btn[aria-pressed="true"]{border-color:var(--teal);color:var(--teal);}
+
+.lv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+.lv-wide{grid-column:1/-1;}
+
+.lv-panel{--ac:var(--amber);background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--ac);border-radius:8px;overflow:hidden;transition:box-shadow .25s,border-color .25s;}
+.lv-a-teal{--ac:var(--teal);}
+.lv-a-blue{--ac:var(--blue);}
+.lv-a-amber{--ac:var(--amber);}
+.lv-panel.open{box-shadow:0 8px 28px rgba(0,0,0,.28);}
+.lv-head{display:flex;align-items:stretch;}
+.lv-ph{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:14px 16px;background:none;border:none;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:background .2s;}
+.lv-ph:hover{background:rgba(255,255,255,.025);}
+.lv-ico{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.05);border:1px solid var(--border);flex:none;}
+.lv-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.lv-tt b{font-family:var(--cond);font-size:19px;font-weight:700;color:#fff;letter-spacing:.02em;line-height:1.1;}
+.lv-tt small{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lv-count{font-family:var(--mono);font-size:11px;color:var(--ac);background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:20px;padding:2px 9px;flex:none;}
+.lv-chev{color:var(--text3);transition:transform .3s,color .2s;flex:none;font-size:14px;}
+.lv-panel.open>.lv-head .lv-chev{transform:rotate(180deg);color:var(--ac);}
+.lv-rf{width:48px;background:none;border:none;border-left:1px solid var(--border);color:var(--text3);cursor:pointer;font-size:17px;transition:.2s;flex:none;}
+.lv-rf:hover{color:var(--teal);background:rgba(0,201,167,.06);}
+.lv-rf span{display:inline-block;}
+.lv-rf.spin span{animation:lvSpin .8s linear infinite;}
+
+.lv-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s ease,visibility 0s .32s;}
+.lv-panel.open>.lv-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .32s ease,visibility 0s;}
+.lv-bi{overflow:hidden;min-height:0;}
+.lv-bc{padding:6px 16px 16px;border-top:1px solid var(--border);}
+
+.lv-item{border-bottom:1px solid rgba(37,48,80,.7);}
+.lv-ih{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:4px 12px;align-items:start;padding:12px 4px;background:none;border:none;cursor:pointer;text-align:left;color:inherit;font:inherit;}
+.lv-src{grid-column:1/-1;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lv-it{font-size:14px;line-height:1.45;color:var(--text);font-weight:500;transition:color .2s;}
+.lv-ih:hover .lv-it{color:#fff;}
+.lv-meta{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--text3);white-space:nowrap;padding-top:3px;}
+.lv-new{background:var(--teal);color:var(--navy);font-weight:700;border-radius:3px;padding:1px 5px;font-size:8px;letter-spacing:.08em;}
+.lv-ichev{color:var(--text3);font-size:11px;transition:transform .25s,color .2s;padding-top:4px;}
+.lv-item.open .lv-ichev{transform:rotate(180deg);color:var(--ac);}
+.lv-ib{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ease,visibility 0s .28s;}
+.lv-item.open .lv-ib{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .28s ease,visibility 0s;}
+.lv-ibi{overflow:hidden;min-height:0;}
+.lv-ibc{padding:0 4px 14px;}
+.lv-snip{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px;}
+.lv-sub{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:8px;letter-spacing:.03em;}
+.lv-acts{display:flex;flex-wrap:wrap;gap:8px;}
+.lv-item .lv-btn{padding:6px 11px;font-size:12px;}
+.lv-item.saved [data-act="save"]{color:var(--amber);border-color:var(--amber);}
+.lv-more{margin:12px 0 0;width:100%;justify-content:center;}
+
+.lv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:12px;font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.03em;}
+.lv-foot a{color:var(--teal);text-decoration:none;}
+.lv-foot a:hover{text-decoration:underline;}
+.lv-foot button{background:none;border:none;color:var(--teal);font:inherit;cursor:pointer;padding:0;}
+.lv-foot button:hover{text-decoration:underline;}
+
+.lv-sk{height:14px;border-radius:4px;margin:16px 4px;background:linear-gradient(90deg,var(--panel2) 25%,var(--navy3) 50%,var(--panel2) 75%);background-size:200% 100%;animation:lvShim 1.4s linear infinite;}
+.lv-sk:nth-child(2n){width:82%;}
+.lv-sk:nth-child(3n){width:64%;}
+.lv-err,.lv-empty{margin:14px 4px 4px;padding:14px 16px;border-radius:6px;font-size:13px;color:var(--text2);line-height:1.65;}
+.lv-err{background:rgba(231,76,60,.07);border:1px solid rgba(231,76,60,.3);}
+.lv-err b{color:#fff;display:block;margin-bottom:2px;}
+.lv-err .lv-acts{margin-top:10px;}
+.lv-empty{background:var(--navy2);border:1px dashed var(--border);color:var(--text3);}
+
+.lv-fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:14px 0;}
+.lv-tile{background:var(--navy2);border:1px solid var(--border);border-radius:6px;padding:12px 14px;}
+.lv-tile i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--text3);display:block;margin-bottom:4px;}
+.lv-tile b{font-family:var(--mono);font-size:19px;color:var(--amber);font-weight:700;}
+.lv-tile span{font-family:var(--cond);font-size:13px;color:var(--text2);margin-left:6px;font-weight:600;letter-spacing:.04em;}
+.lv-conv{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:6px;padding:12px 14px;}
+.lv-conv input,.lv-conv select{background:var(--navy);border:1px solid var(--border);color:var(--text);font:400 13px var(--mono);padding:8px 10px;border-radius:5px;outline:none;}
+.lv-conv input{width:120px;}
+.lv-conv input:focus,.lv-conv select:focus{border-color:var(--amber);}
+.lv-conv .lv-out{font-family:var(--mono);font-size:15px;color:var(--teal);font-weight:700;margin-left:auto;}
+
+.lv-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;}
+.lv-lab{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;min-width:68px;}
+.lv-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.lv-chip{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:5px;border:1px solid var(--border);background:var(--navy2);color:var(--text2);cursor:pointer;transition:.2s;}
+.lv-chip:hover{border-color:var(--amber);color:var(--amber);}
+.lv-chip.active{background:var(--amber);color:var(--navy);border-color:var(--amber);}
+.lv-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+.lv-sep{margin:18px 4px 2px;font-family:var(--cond);font-size:15px;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;}
+.lv-sep span{display:block;font-family:var(--mono);font-size:10px;font-weight:400;color:var(--text3);letter-spacing:.03em;text-transform:none;margin-top:3px;}
+
+.lv-sg{margin-top:16px;}
+.lv-sg h5{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.lv-lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;}
+.lv-link{display:block;text-decoration:none;background:var(--navy2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;transition:.2s;}
+.lv-link:hover{border-color:var(--teal);transform:translateY(-1px);}
+.lv-link b{display:block;font-family:var(--cond);font-size:15px;color:#fff;letter-spacing:.02em;}
+.lv-link span{display:block;font-size:12px;color:var(--text3);line-height:1.45;margin-top:2px;}
+.lv-note{margin-top:20px;font-family:var(--mono);font-size:10px;color:var(--text3);line-height:1.7;letter-spacing:.03em;max-width:820px;}
+
+.lv-ph:focus-visible,.lv-ih:focus-visible,.lv-btn:focus-visible,.lv-chip:focus-visible,.lv-rf:focus-visible,.lv-link:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;}
+
+@media(max-width:1000px){.lv-grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:600px){
+  .lv-ih{grid-template-columns:minmax(0,1fr) 16px;}
+  .lv-it{grid-column:1;}
+  .lv-meta{grid-column:1;grid-row:3;padding-top:0;}
+  .lv-ichev{grid-column:2;grid-row:2;}
+  .lv-tt small{white-space:normal;}
+  .lv-conv .lv-out{margin-left:0;width:100%;}
+  .lv-status{white-space:normal;}
+}
+@media(prefers-reduced-motion:reduce){
+  .lv-body,.lv-ib,.lv-chev,.lv-ichev,.lv-link{transition:none;}
+  .lv-status.on .lv-dot,.lv-rf.spin span,.lv-sk{animation:none;}
+}
+
+.rl-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:10px;}
+.rl-list li{background:var(--navy2);border:1px solid var(--border);border-left:2px solid var(--blue);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--text2);line-height:1.55;}
 </style>
 </head>
 <body>
@@ -473,6 +608,7 @@ html{scroll-padding-top:72px;}
     <a href="#transportation">Transportation</a>
     <a href="#casestudies">Cases</a>
     <a href="#cheatsheets">Cheat Sheets</a>
+    <a href="#live">Live Desk</a>
     <a href="#incoterms">Incoterms</a>
     <a href="#warehouse">Warehouse</a>
     <a href="#ecommerce">E-Commerce</a>
@@ -497,6 +633,7 @@ html{scroll-padding-top:72px;}
   <a href="#transportation" onclick="closeMobileMenu()">Transportation</a>
   <a href="#casestudies" onclick="closeMobileMenu()">Cases</a>
   <a href="#cheatsheets" onclick="closeMobileMenu()">Cheat Sheets</a>
+  <a href="#live" onclick="closeMobileMenu()">Live Desk</a>
   <a href="#incoterms" onclick="closeMobileMenu()">Incoterms</a>
   <a href="#warehouse" onclick="closeMobileMenu()">Warehouse</a>
   <a href="#ecommerce" onclick="closeMobileMenu()">E-Commerce</a>
@@ -1506,6 +1643,31 @@ html{scroll-padding-top:72px;}
       </div>
     </div>
   </div>
+</section>
+
+<!-- LIVE DESK -->
+<section id="live" style="background:var(--navy2);">
+  <div class="section-header">
+    <div class="section-eyebrow">Live · Connected to the internet</div>
+    <div class="section-title">Supply Chain Live Desk</div>
+    <div class="section-sub">Fresh headlines, jobs and exchange rates pulled in while you study. Open a topic to load it, click any story to expand it, and save the ones worth keeping.</div>
+  </div>
+
+  <div class="lv-bar">
+    <div class="lv-status" id="lvStatus" role="status" aria-live="polite"><span class="lv-dot"></span><span id="lvStatusTxt">Loads when you scroll here</span></div>
+    <label class="lv-search"><span aria-hidden="true">⌕</span><input id="lvQ" type="search" placeholder="Filter loaded headlines, sources and jobs…" aria-label="Filter loaded items" autocomplete="off"/></label>
+    <div class="lv-btns">
+      <button type="button" class="lv-btn" id="lvRefresh">↻ Refresh all</button>
+      <button type="button" class="lv-btn" id="lvExp">Expand all</button>
+      <button type="button" class="lv-btn" id="lvCol">Collapse all</button>
+      <button type="button" class="lv-btn" id="lvAuto" aria-pressed="true">Auto-refresh: on</button>
+    </div>
+  </div>
+
+  <div class="lv-grid" id="lvGrid"></div>
+  <noscript><div class="info-box"><strong>JAVASCRIPT NEEDED</strong>The Live Desk needs JavaScript and an internet connection.</div></noscript>
+
+  <p class="lv-note">Headlines come from public RSS feeds and Google News and link to the publishers' own sites. Jobs come from the Remotive and Arbeitnow boards plus one-click search shortcuts. Exchange rates are indicative mid-market rates, not contract prices. The rest of the Atlas works offline; only this section needs a connection.</p>
 </section>
 
 <!-- TRANSPORTATION END TO END -->
@@ -5614,6 +5776,8 @@ document.querySelectorAll('.module-card, .case-card, .cheat-card, .kpi-card').fo
 <script>
 /* ─── ASK THE ATLAS — client-side keyword FAQ bot (no external calls) ─── */
 const atlasKB = [
+  {kw:['driving hours','driving time','hours of service','drivers hours','eld','break rule','weekly driving','driver rest','dot inspection','roadside inspection','tachograph'],title:'Driving Rules & Hours',tag:'Live',a:'The Driving Rules & Hours panel in the Live Desk covers EU (561/2006) and US (FMCSA) limits for daily and weekly driving, breaks and rest, plus roadside inspection checks and a trip time planner. Rules are verified against official summaries; always confirm before dispatch.'},
+  {kw:['live desk','live feed','live news','latest news','headlines','jobs','job search','job board','exchange rate','currency','news feed'],title:'Live Desk',tag:'Live',a:'The Live Desk section (after Cheat Sheets) pulls supply chain headlines by topic, live job listings with one-click searches, and USD exchange rates with a converter. Open a topic to load it, click a story to expand it, star it to keep it. It needs an internet connection; the rest of the Atlas works offline.'},
   {kw:['scm vs logistics','logistics vs supply chain','supply chain vs logistics','difference between scm and logistics','difference between logistics and supply chain'],title:'SCM vs Logistics',tag:'Compare',a:'SCM is the whole system: planning, sourcing, making, delivering and returning. Logistics is one part of it: moving and storing goods between origin and consumption. SCM decides, logistics carries out.'},
   {kw:['logistics vs transportation','difference between logistics and transportation'],title:'Logistics vs Transportation',tag:'Compare',a:'Transportation is only the movement (mode, carrier, route). Logistics adds warehousing, inventory positioning, packaging and information. Every transport decision is a logistics decision, not the reverse.'},
   {kw:['warehouse vs inventory','warehousing vs inventory','difference between warehouse and inventory'],title:'Warehousing vs Inventory',tag:'Compare',a:'Warehousing is the place and its operations (receive, store, pick, pack, ship). Inventory management is the stock itself: how much, when to reorder, what is ageing. Warehouse = where, inventory = what and how much.'},
@@ -5861,6 +6025,751 @@ function atlasChatSend(){
     }
   }, 220);
 }
+</script>
+
+<script>
+/* LIVE DESK — live feeds, jobs, FX. Self-contained; everything is prefixed lv / LV. */
+(function(){
+'use strict';
+var root=document.getElementById('live');
+var grid=document.getElementById('lvGrid');
+if(!root||!grid) return;
+
+/* ---------- tiny utilities ---------- */
+function $(s){return root.querySelector(s);}
+function $$(s){return Array.prototype.slice.call(root.querySelectorAll(s));}
+function okStore(s){try{var k='__lv';s.setItem(k,'1');s.removeItem(k);return s;}catch(e){return null;}}
+var LS=okStore(window.localStorage), SS=okStore(window.sessionStorage);
+var store={
+  get:function(s,k){try{return s?JSON.parse(s.getItem(k)):null;}catch(e){return null;}},
+  set:function(s,k,v){try{if(s)s.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function safeUrl(u){try{var x=new URL(u,location.href);return /^https?:$/.test(x.protocol)?x.href:'#';}catch(e){return '#';}}
+function strip(h){
+  if(!h) return '';
+  try{var d=new DOMParser().parseFromString(String(h),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim();}
+  catch(e){return String(h).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+}
+function clip(s,n){s=s||'';return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;}
+function kOf(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,80);}
+function pd(s){
+  if(!s) return 0; if(typeof s==='number') return s;
+  var t=/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(s)?Date.parse(s.replace(' ','T')+'Z'):Date.parse(s);
+  return isNaN(t)?0:t;
+}
+function ago(ts){
+  if(!ts) return '';
+  var m=Math.round((Date.now()-ts)/60000);
+  if(m<1) return 'just now'; if(m<60) return m+'m ago';
+  var h=Math.round(m/60); if(h<24) return h+'h ago';
+  var d=Math.round(h/24); if(d<7) return d+'d ago';
+  return new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+}
+function hhmm(ts){return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function fmtNum(n){return n>=100?n.toLocaleString(undefined,{maximumFractionDigits:2}):n.toLocaleString(undefined,{maximumFractionDigits:4});}
+
+/* ---------- network (CORS-safe path: JSON APIs direct, RSS via converter then proxies) ---------- */
+function ft(url,ms,kind){
+  var c=new AbortController(), t=setTimeout(function(){c.abort();},ms);
+  return fetch(url,{signal:c.signal}).then(function(r){
+    clearTimeout(t);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return kind==='json'?r.json():kind==='buffer'?r.arrayBuffer():r.text();
+  },function(e){clearTimeout(t);throw e;});
+}
+var RSS2JSON='https://api.rss2json.com/v1/api.json?rss_url=';
+var PROXIES=[
+  function(u){return 'https://corsproxy.io/?'+encodeURIComponent(u);},
+  function(u){return 'https://api.allorigins.win/raw?url='+encodeURIComponent(u);},
+  function(u){return 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u);}
+];
+function parseXML(t){
+  var d=new DOMParser().parseFromString(t,'text/xml');
+  if(d.querySelector('parsererror')) throw new Error('xml');
+  var nodes=[].slice.call(d.querySelectorAll('item, entry'));
+  if(!nodes.length) throw new Error('empty');
+  function g(n,tag){var e=n.getElementsByTagName(tag)[0];return e?e.textContent:'';}
+  return nodes.map(function(n){
+    var link=g(n,'link');
+    if(!link||!link.trim()){var l=n.getElementsByTagName('link')[0];link=l?l.getAttribute('href'):'';}
+    return {title:strip(g(n,'title')),link:(link||'').trim(),
+      ts:pd(g(n,'pubDate')||g(n,'updated')||g(n,'published')||g(n,'dc:date')),
+      desc:strip(g(n,'description')||g(n,'summary')||g(n,'content')),src:strip(g(n,'source'))};
+  });
+}
+function tryProxies(u,i){
+  if(i>=PROXIES.length) return Promise.reject(new Error('all proxies failed'));
+  return ft(PROXIES[i](u),15000,'text').then(parseXML).catch(function(){return tryProxies(u,i+1);});
+}
+function fetchRSS(u){
+  return ft(RSS2JSON+encodeURIComponent(u),12000,'json').then(function(j){
+    if(!j||j.status!=='ok'||!j.items||!j.items.length) throw new Error('converter');
+    return j.items.map(function(i){return {title:strip(i.title),link:i.link,ts:pd(i.pubDate),desc:strip(i.description||i.content||''),src:''};});
+  }).catch(function(){return ft(u,10000,'text').then(parseXML);}).catch(function(){return tryProxies(u,0);});
+}
+function gn(q,days){return 'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:'+(days||7)+'d')+'&hl=en&gl=US&ceid=US:en';}
+function finish(it){
+  if(!it||!it.title||!it.link) return null;
+  it.k=kOf(it.title+(it.jobKey||'')); return it;
+}
+function fetchFeed(f){
+  if(f.hn){
+    return ft('https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters='+encodeURIComponent('points>2')+'&query='+encodeURIComponent(f.hn)+'&hitsPerPage=20',12000,'json').then(function(j){
+      return (j.hits||[]).filter(function(h){return h.title;}).map(function(h){
+        var disc='https://news.ycombinator.com/item?id='+h.objectID;
+        return finish({title:h.title,link:h.url||disc,ts:(h.created_at_i||0)*1000,src:'Hacker News',
+          desc:'▲ '+(h.points||0)+' points · '+(h.num_comments||0)+' comments on Hacker News',extra:{l:'Discussion',u:disc}});
+      }).filter(Boolean);
+    });
+  }
+  var isG=/news\.google\.com/.test(f.u);
+  return fetchRSS(f.u).then(function(items){
+    return items.map(function(it){
+      var title=it.title, src=f.s||it.src||'', desc=it.desc||'';
+      if(isG){var m=title.match(/^(.*\S)\s+-\s+([^-]+)$/);if(m){title=m[1];src=it.src||m[2].trim();}desc='';}
+      desc=desc.replace(/\s*The post .{0,200}appeared first on .*$/i,'').trim();
+      if(f.f&&!f.f.test(title+' '+desc)) return null;
+      return finish({title:title,link:it.link,ts:it.ts,src:src,desc:clip(desc,320)});
+    }).filter(Boolean);
+  });
+}
+
+/* ---------- configuration ---------- */
+var TOPICS=[
+  {id:'top',ico:'📰',name:'Top Stories',sub:'Supply chain headlines from trade press and the wider web',accent:'amber',open:true,q:'"supply chain" management',learn:['#process','How a supply chain works'],
+    feeds:[{u:'https://www.supplychaindive.com/feeds/news/',s:'Supply Chain Dive'},{u:gn('"supply chain" management')}]},
+  {id:'freight',ico:'🚛',name:'Freight & Transportation',sub:'Trucking, air cargo, rates and capacity',accent:'teal',q:'freight OR trucking OR "air cargo"',learn:['#transportation','Transportation module'],
+    feeds:[{u:'https://www.freightwaves.com/news/feed',s:'FreightWaves'},{u:gn('freight OR trucking OR "air cargo"')}]},
+  {id:'ocean',ico:'🚢',name:'Ocean, Ports & Shipping',sub:'Container lines, port congestion, canals and chokepoints',accent:'blue',q:'container shipping OR ports OR "ocean freight"',learn:['#incoterms','Incoterms 2020'],
+    feeds:[{u:'https://theloadstar.com/feed/',s:'The Loadstar'},{u:gn('"container shipping" OR "port congestion" OR "ocean freight"')}]},
+  {id:'warehouse',ico:'📦',name:'Warehousing & Fulfilment',sub:'Automation, DCs, 3PLs and robotics',accent:'amber',q:'warehouse automation OR fulfillment OR "distribution center"',learn:['#warehouse','Warehouse module'],
+    feeds:[{u:gn('"warehouse automation" OR "fulfillment center" OR "distribution center" OR 3PL')},{u:'https://www.supplychaindive.com/feeds/news/',s:'Supply Chain Dive',f:/warehous|fulfil|distribution|automation|robot|3pl|inventory/i}]},
+  {id:'customs',ico:'🛃',name:'Customs, Tariffs & Trade',sub:'Duties, trade rules, sanctions and compliance',accent:'teal',q:'tariffs OR "customs clearance" OR "trade compliance"',learn:['#incoterms','Incoterms & responsibility'],
+    feeds:[{u:gn('tariffs OR "customs clearance" OR "trade compliance" OR "export controls"')}]},
+  {id:'procure',ico:'🤝',name:'Procurement & Sourcing',sub:'Supplier risk, cost, negotiation and category news',accent:'blue',q:'procurement OR sourcing OR "supplier risk"',learn:['#modules','Browse modules'],
+    feeds:[{u:gn('procurement OR "strategic sourcing" OR "supplier risk"')}]},
+  {id:'ecom',ico:'🛒',name:'E-commerce & Last Mile',sub:'Marketplaces, parcel carriers, returns and delivery promise',accent:'amber',q:'e-commerce logistics OR "last mile delivery"',learn:['#ecommerce','E-commerce module'],
+    feeds:[{u:gn('"e-commerce" logistics OR "last mile delivery" OR "parcel carriers"')}]},
+  {id:'region',ico:'🌏',name:'India & Middle East',sub:'Regional logistics, ports, free zones and policy',accent:'teal',q:'India logistics OR UAE logistics OR "Jebel Ali"',
+    feeds:[{u:gn('India logistics OR UAE logistics OR "Jebel Ali" OR "Gulf supply chain"',14)}]},
+  {id:'tech',ico:'💡',name:'Tech, AI & Community',sub:'Automation, AI in planning and what practitioners discuss',accent:'blue',q:'supply chain AI OR automation OR "digital twin"',
+    feeds:[{u:gn('"supply chain" AI OR "digital twin" OR "control tower"',14)},{hn:'supply chain'}]}
+];
+var P={}; /* panel metadata by id, in display order */
+var ORDER=['fx'].concat(TOPICS.map(function(t){return t.id;}),['rules','jobs','saved','sources']);
+P.fx={id:'fx',type:'fx',ico:'💱',name:'Market Pulse',sub:'Live USD exchange rates and a quick converter',accent:'amber',wide:true,open:true};
+TOPICS.forEach(function(t){t.type='feed';P[t.id]=t;});
+P.jobs={id:'jobs',type:'jobs',ico:'💼',name:'Jobs & Careers',sub:'Live remote listings plus one-click searches on the big boards',accent:'teal',wide:true};
+P.saved={id:'saved',type:'saved',ico:'⭐',name:'Saved for Later',sub:'Stories and jobs you starred — kept in this browser',accent:'amber',wide:true,refresh:false};
+P.sources={id:'sources',type:'sources',ico:'🔗',name:'Sources & Communities',sub:'Trade media, industry bodies, data trackers and forums',accent:'blue',wide:true,refresh:false};
+
+var SRC=[
+  ['Trade media',[['Supply Chain Dive','https://www.supplychaindive.com','Daily supply chain news'],['FreightWaves','https://www.freightwaves.com','Freight markets and rates'],['The Loadstar','https://theloadstar.com','Shipping, forwarding, air cargo'],['Splash247','https://splash247.com','Maritime and ports'],['Logistics Management','https://www.logisticsmgmt.com','US logistics and transport'],['SupplyChainBrain','https://www.supplychainbrain.com','Strategy and technology'],['JOC','https://www.joc.com','Container shipping and trade']]],
+  ['Industry bodies and standards',[['ASCM','https://www.ascm.org','CPIM and CSCP certifications'],['CSCMP','https://cscmp.org','Supply chain professionals council'],['CILT','https://ciltuk.org.uk','Logistics and transport institute'],['FIATA','https://fiata.org','Freight forwarders worldwide'],['ICC Incoterms','https://iccwbo.org/business-solutions/incoterms-rules/','The official Incoterms rules'],['WCO','https://www.wcoomd.org','Customs and HS codes'],['IATA','https://www.iata.org','Air cargo standards'],['IMO','https://www.imo.org','Maritime regulation']]],
+  ['Data and trackers',[['Freightos Baltic Index','https://fbx.freightos.com','Global container rates'],['Drewry','https://www.drewry.co.uk','World Container Index and research'],['World Bank LPI','https://lpi.worldbank.org','Logistics Performance Index'],['UN Comtrade','https://comtrade.un.org','Trade statistics'],['MarineTraffic','https://www.marinetraffic.com','Live vessel tracking']]],
+  ['Communities',[['r/supplychain','https://www.reddit.com/r/supplychain','Practitioner discussion'],['r/logistics','https://www.reddit.com/r/logistics','Logistics and freight talk']]]
+];
+var SRC_N=SRC.reduce(function(n,g){return n+g[1].length;},0);
+P.sources.n=SRC_N;
+
+/* ---------- DRIVING RULES & HOURS (static reference, checked against official summary pages) ---------- */
+P.rules={id:'rules',type:'rules',ico:'🚚',name:'Driving Rules & Hours',sub:'EU and US limits, breaks, rests, inspections and a trip time planner',accent:'blue',wide:true,refresh:false};
+var RG={reg:'eu',dist:'1200',spd:'75'};
+var RL={
+ eu:{
+  chk:'Checked 20 Oct 2026 against the European Commission summary page',
+  src:[['EC driving time & rest','https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en']],
+  rows:[
+   ['Daily driving','9 h; up to 10 h, at most twice a week'],
+   ['Weekly driving','56 h maximum'],
+   ['Fortnightly driving','90 h maximum in any two consecutive weeks'],
+   ['Break','45 min after 4½ h of driving, or split as 15 min then 30 min'],
+   ['Daily rest','11 h regular; reduced 9 h up to 3 times between weekly rests; or split 3 h + 9 h'],
+   ['Weekly rest','45 h regular; reduced 24 h (every second week, compensated later); due after 6 days of work'],
+   ['Driving to reach rest','Up to 1 h over the limits to reach home or base for weekly rest (2 h for a regular rest)'],
+   ['Return to base','Regular weekly rest at home or base at least every 4 weeks (Reg. 2020/1054; not on the summary page, confirm)'],
+   ['Two drivers (team)','Each driver keeps their own limits; team break and rest rules need checking before planning'],
+   ['Transit time','No fixed maximum; plan with the caps above']
+  ],
+  insp:[
+   'Roadside tachograph check: the driver card and vehicle unit data are read and checked against the rules',
+   'Vehicles in scope use a digital tachograph; missing data and manual entries are common roadside findings',
+   'Fines are set by each member state, and serious breaches can ground the vehicle',
+   'Carry the driver card and printouts covering the current day and the previous 28 days',
+   'Cabotage (domestic work in another EU state) has its own limits after an international delivery; confirm the current count rule'
+  ]
+ },
+ us:{
+  chk:'Checked 20 Oct 2026 against the FMCSA hours-of-service summary page',
+  src:[['FMCSA hours of service','https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations']],
+  rows:[
+   ['Driving limit','11 h driving after 10 consecutive h off duty'],
+   ['14-hour window','No driving after the 14th hour on duty; off-duty time does not extend it'],
+   ['30-minute break','After 8 cumulative h of driving (any 30 consecutive min off the wheel counts)'],
+   ['Weekly limit','60 h in 7 days, or 70 h in 8 days'],
+   ['34-hour restart','34+ consecutive h off duty resets the 7/8-day count'],
+   ['Sleeper-berth split','The 10 h off may split into two periods: one at least 7 h in the berth, the other at least 2 h, totalling 10 h. Neither split counts against the 14 h window'],
+   ['Two drivers (team)','Each driver keeps individual 11 h / 14 h / 60-70 h limits; team sleeper-berth rules apply (confirm in 49 CFR 395.1(g))'],
+   ['Recording','ELD (electronic logging device) records hours; paper logs only in allowed exceptions'],
+   ['Transit time','Not regulated; plan with the 11 h cap, 30-min break and 10 h off duty']
+  ],
+  insp:[
+   'CVSA inspection levels: I full (driver and vehicle), II walk-around, III driver and paperwork, IV special study, V vehicle only, VI enhanced radioactive',
+   'Driver checks: CDL and endorsements, medical certificate, ELD and hours, DVIR, drug and alcohol status, English proficiency',
+   'Vehicle checks: brakes, tyres, lights, coupling, load securement, emergency kit (warning triangles, fire extinguisher)',
+   'Out of service: a driver with hours violations is held until 10 consecutive h off duty; a vehicle until repaired',
+   'Paperwork: DOT and MC authority, annual inspection report (49 CFR 396.17), insurance, hazmat papers and placards if carried',
+   'CSA scores (BASIC categories) decide how often a carrier is inspected',
+   'Weight: 80,000 lb gross on interstates, plus axle limits and state permits'
+  ]
+ }
+};
+var RL_PENDING=[
+ ['UK (GB)','Drivers’ hours and tachograph rules'],
+ ['UAE','Driver working-hour and rest rules'],
+ ['India','Commercial driver hours and rest rules'],
+ ['Canada','Hours of service rules'],
+ ['AETR','European routes beyond the EU']
+];
+function renderRules(){
+  var bc=document.getElementById('lv-bc-rules'); if(!bc) return;
+  var R=RL[RG.reg];
+  var h='<div class="lv-row"><span class="lv-lab">Region</span><div class="lv-chips">'+
+    [['eu','EU'],['us','US trucks']].map(function(c){return '<button type="button" class="lv-chip'+(c[0]===RG.reg?' active':'')+'" data-rg="'+c[0]+'">'+c[1]+'</button>';}).join('')+
+    '</div></div>';
+  h+='<div class="lv-sep">'+(RG.reg==='eu'?'EU · Regulation (EC) 561/2006':'US · FMCSA hours of service (property-carrying)')+'</div>';
+  h+='<div style="overflow-x:auto;margin-top:10px"><table class="inco-table"><thead><tr><th>Rule</th><th>Limit or requirement</th></tr></thead><tbody>'+
+    R.rows.map(function(r){return '<tr><td><strong>'+esc(r[0])+'</strong></td><td>'+esc(r[1])+'</td></tr>';}).join('')+
+    '</tbody></table></div>';
+  h+='<div class="lv-sep">Roadside inspections and enforcement</div><ul class="rl-list">'+R.insp.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  h+='<div class="lv-sep">Trip time planner <span>Rough estimate: distance ÷ average speed, then the caps above. Not a compliance log.</span></div>'+
+    '<div class="lv-conv" style="margin-top:10px">'+
+    '<input id="rcDist" type="number" min="1" step="any" value="'+esc(RG.dist)+'" aria-label="Distance in km"/><span class="lv-lab" style="min-width:0">km</span>'+
+    '<input id="rcSpd" type="number" min="10" max="120" step="any" value="'+esc(RG.spd)+'" aria-label="Average speed in km/h"/><span class="lv-lab" style="min-width:0">km/h</span>'+
+    '<select id="rcReg" aria-label="Rules to apply"><option value="eu"'+(RG.reg==='eu'?' selected':'')+'>EU rules</option><option value="us"'+(RG.reg==='us'?' selected':'')+'>US rules</option></select>'+
+    '<span class="lv-out" id="rcOut"></span></div>';
+  h+='<div class="lv-sep">Other countries <span>Not yet verified, so shown as gaps. Added once checked against the official source.</span></div><div class="lv-lk" style="margin-top:10px">'+
+    RL_PENDING.map(function(p){return '<div class="lv-link"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+' · pending</span></div>';}).join('')+'</div>';
+  h+='<div class="lv-foot"><span>'+esc(R.chk)+'</span><span>'+R.src.map(function(s){return '<a href="'+esc(safeUrl(s[1]))+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a>';}).join(' · ')+'</span></div>';
+  h+='<p class="lv-note">Planning reference only. Rules have exceptions (short-haul, exemptions, national variations) and change over time. Confirm against the official source and your compliance team before dispatch.</p>';
+  bc.innerHTML=h;
+  setCount('rules',R.rows.length+' rules');
+  rlCalc();
+}
+function rlCalc(){
+  var o=document.getElementById('rcOut'); if(!o) return;
+  var d=parseFloat(RG.dist), v=parseFloat(RG.spd);
+  if(!(d>0)||!(v>0)){o.textContent='Enter distance and speed';return;}
+  var hrs=d/v, breaks, days, rests, wk;
+  if(RG.reg==='eu'){
+    breaks=Math.max(0,Math.ceil(hrs/4.5)-1); days=Math.ceil(hrs/9); rests=days-1;
+    wk=hrs>56?'over the 56 h weekly cap, so a 45 h weekly rest falls inside this trip':'within the 56 h weekly cap';
+  } else {
+    breaks=Math.max(0,Math.ceil(hrs/8)-1); days=Math.ceil(hrs/11); rests=days-1;
+    wk=hrs>70?'over 70 h, so a 34 h restart is needed':'within the 70 h / 8-day cap';
+  }
+  o.innerHTML='<b>'+hrs.toFixed(1)+' h driving</b> · '+breaks+' break'+(breaks===1?'':'s')+' · '+days+' day'+(days===1?'':'s')+' · '+rests+' rest'+(rests===1?'':'s')+' · '+wk;
+}
+
+var ROLES={
+  all:{l:'All SCM roles',q:'supply chain',re:/logistic|supply chain|procure|purchas|sourcing|warehouse|freight|customs|shipping|inventory|planner|planning|fulfil|transport|buyer|import|export|trade compliance|distribution/i},
+  logistics:{l:'Logistics',q:'logistics',re:/logistic|freight|shipping|transport|dispatch|fleet/i},
+  supply:{l:'Supply Chain',q:'supply chain',re:/supply chain|scm|demand|supply plan|s&op/i},
+  procure:{l:'Procurement',q:'procurement',re:/procure|purchas|sourcing|buyer|category manager|vendor/i},
+  warehouse:{l:'Warehouse',q:'warehouse',re:/warehouse|fulfil|inventory|distribution|picking|dock/i},
+  freight:{l:'Freight & Customs',q:'freight forwarding',re:/freight|forward|customs|import|export|trade compliance|clearance|shipping/i},
+  planning:{l:'Planning',q:'demand planner',re:/planner|planning|forecast|s&op|demand/i}
+};
+var REGIONS={
+  in:{l:'India',loc:'India',indeed:'in.indeed.com'},
+  ae:{l:'UAE',loc:'United Arab Emirates',indeed:'ae.indeed.com'},
+  us:{l:'USA',loc:'United States',indeed:'www.indeed.com'},
+  uk:{l:'UK',loc:'United Kingdom',indeed:'uk.indeed.com'},
+  gl:{l:'Global',loc:'',indeed:'www.indeed.com'}
+};
+var FXC=['INR','AED','EUR','GBP','CNY','SGD'];
+var FXALL=['USD','INR','AED','EUR','GBP','CNY','SGD','JPY','SAR','AUD','CAD','CHF','HKD','THB'];
+var TTL=10*60*1000, JOB_TTL=6*3600*1000, STEP=8;
+
+/* ---------- state ---------- */
+var Q='';
+var ST={};
+TOPICS.forEach(function(t){ST[t.id]={items:[],at:0,loading:false,err:null,shown:STEP,open:new Set()};});
+ST.jobs={items:[],at:0,loading:false,err:null,shown:STEP,open:new Set(),role:store.get(LS,'lv_role')||'all',region:store.get(LS,'lv_region')||'in'};
+if(!ROLES[ST.jobs.role]) ST.jobs.role='all';
+if(!REGIONS[ST.jobs.region]) ST.jobs.region='in';
+ST.saved={open:new Set()};
+var FX={rates:null,at:0,upd:'',loading:false,err:null,amt:1000,from:'USD',to:'INR'};
+var AUTO=store.get(LS,'lv_auto')!==0, timer=null;
+
+/* ---------- saved items ---------- */
+function getSaved(){return store.get(LS,'lv_saved')||[];}
+function isSaved(k){return getSaved().some(function(x){return x.k===k;});}
+function toggleSave(it){
+  var list=getSaved(), i=-1;
+  list.forEach(function(x,n){if(x.k===it.k)i=n;});
+  if(i>=0) list.splice(i,1);
+  else list.unshift({k:it.k,title:it.title,link:it.link,src:it.src,ts:it.ts,desc:clip(it.desc||'',300),sub:it.sub||'',cta:it.cta||'',extra:it.extra||null});
+  store.set(LS,'lv_saved',list.slice(0,200));
+  syncSaved();
+}
+function syncSaved(){
+  $$('.lv-item').forEach(function(a){
+    var s=isSaved(a.getAttribute('data-k')); a.classList.toggle('saved',s);
+    var b=a.querySelector('[data-act="save"]'); if(b) b.textContent=s?'★ Saved':'☆ Save';
+  });
+  renderSaved();
+}
+
+/* ---------- rendering ---------- */
+function match(it,q){
+  if(!q) return true;
+  var hay=((it.title||'')+' '+(it.src||'')+' '+(it.desc||'')+' '+(it.sub||'')).toLowerCase();
+  return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});
+}
+function skeleton(){return '<div aria-hidden="true">'+'<div class="lv-sk"></div>'.repeat(5)+'</div>';}
+function setCount(id,v){var e=document.getElementById('lv-c-'+id);if(e)e.textContent=v;}
+function itemHTML(it,pid){
+  var st=ST[pid], open=!!(st&&st.open&&st.open.has(it.k)), sv=isSaved(it.k);
+  var fresh=it.ts&&(Date.now()-it.ts)<3*3600e3;
+  return '<article class="lv-item'+(open?' open':'')+(sv?' saved':'')+'" data-p="'+pid+'" data-k="'+esc(it.k)+'">'+
+    '<button type="button" class="lv-ih" aria-expanded="'+open+'"><span class="lv-src">'+esc(it.src||'Web')+'</span><span class="lv-it">'+esc(it.title)+'</span>'+
+    '<span class="lv-meta">'+(fresh?'<span class="lv-new">NEW</span>':'')+(it.ts?'<time title="'+esc(new Date(it.ts).toLocaleString())+'">'+esc(ago(it.ts))+'</time>':'')+'</span>'+
+    '<span class="lv-ichev" aria-hidden="true">▾</span></button>'+
+    '<div class="lv-ib"><div class="lv-ibi"><div class="lv-ibc">'+
+    (it.sub?'<div class="lv-sub">'+esc(it.sub)+'</div>':'')+
+    '<p class="lv-snip">'+esc(it.desc||'No summary from the source — open the article for the full story.')+'</p>'+
+    '<div class="lv-acts"><a class="lv-btn lv-btn-pri" href="'+esc(safeUrl(it.link))+'" target="_blank" rel="noopener noreferrer">'+esc(it.cta||'Read article')+' ↗</a>'+
+    (it.extra?'<a class="lv-btn" href="'+esc(safeUrl(it.extra.u))+'" target="_blank" rel="noopener noreferrer">'+esc(it.extra.l)+' ↗</a>':'')+
+    '<button type="button" class="lv-btn" data-act="save">'+(sv?'★ Saved':'☆ Save')+'</button>'+
+    '<button type="button" class="lv-btn" data-act="copy">Copy link</button></div></div></div></div></article>';
+}
+function errBox(p,offline){
+  return '<div class="lv-err"><b>'+(offline?'You are offline':'Couldn’t load this feed')+'</b>'+
+    (offline?'The Live Desk needs an internet connection. Everything else in the Atlas keeps working offline.':'The feed service may be busy, or your network or an ad-blocker may be blocking it.')+
+    '<div class="lv-acts"><button type="button" class="lv-btn" data-act="refresh">↻ Try again</button>'+
+    (p.q?'<a class="lv-btn" href="https://news.google.com/search?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener noreferrer">Open on Google News ↗</a>':'')+'</div></div>';
+}
+function footHTML(p,st,noun){
+  var left='<span>'+(st.at?'Updated '+hhmm(st.at)+(st.items&&st.items.length?' · '+st.items.length+' '+noun:''):'Not loaded yet')+(st.err&&st.items&&st.items.length?' · refresh failed, showing earlier results':'')+'</span>';
+  var r=[];
+  if(p.learn) r.push('<a href="'+p.learn[0]+'">'+esc(p.learn[1])+' →</a>');
+  if(p.q&&p.type==='feed') r.push('<a href="https://news.google.com/search?q='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener noreferrer">More on Google News ↗</a>');
+  return '<div class="lv-foot">'+left+'<span>'+r.join(' · ')+'</span></div>';
+}
+function listHTML(list,pid,st){
+  var lim=Q?list.length:st.shown, h=list.slice(0,lim).map(function(it){return itemHTML(it,pid);}).join('');
+  if(list.length>lim) h+='<button type="button" class="lv-btn lv-more" data-act="more">Show '+Math.min(STEP,list.length-lim)+' more · '+(list.length-lim)+' left</button>';
+  return h;
+}
+function renderFeed(id){
+  var p=P[id], st=ST[id], bc=document.getElementById('lv-bc-'+id); if(!bc) return;
+  var list=Q?st.items.filter(function(it){return match(it,Q);}):st.items, h;
+  if(st.loading&&!st.items.length) h=skeleton();
+  else if(st.err&&!st.items.length) h=errBox(p,st.err==='offline');
+  else if(!st.at) h='<div class="lv-empty">Loads the first time you open this panel.</div>';
+  else if(!list.length) h='<div class="lv-empty">'+(Q?'No matches for “'+esc(Q)+'” in this feed.':'No recent stories found.')+'</div>';
+  else h=listHTML(list,id,st);
+  bc.innerHTML=h+footHTML(p,st,'stories');
+  setCount(id,st.items.length?(Q?list.length+'/'+st.items.length:st.items.length):'–');
+}
+function renderJobs(){
+  var p=P.jobs, st=ST.jobs, bc=document.getElementById('lv-bc-jobs'); if(!bc) return;
+  var R=REGIONS[st.region], role=ROLES[st.role];
+  var q=encodeURIComponent(role.q), loc=R.loc?encodeURIComponent(R.loc):'';
+  var links=[
+    ['LinkedIn','https://www.linkedin.com/jobs/search/?keywords='+q+(loc?'&location='+loc:'')],
+    ['Indeed','https://'+R.indeed+'/jobs?q='+q+(loc?'&l='+loc:'')],
+    ['Google Jobs','https://www.google.com/search?q='+encodeURIComponent(role.q+' jobs'+(R.loc?' in '+R.loc:''))+'&ibp=htl;jobs']
+  ];
+  if(st.region==='in') links.push(['Naukri','https://www.naukri.com/'+role.q.replace(/\s+/g,'-')+'-jobs-in-india']);
+  var h='<div class="lv-row"><span class="lv-lab">Role</span><div class="lv-chips">'+
+    Object.keys(ROLES).map(function(k){return '<button type="button" class="lv-chip'+(k===st.role?' active':'')+'" data-role="'+k+'">'+esc(ROLES[k].l)+'</button>';}).join('')+'</div></div>'+
+    '<div class="lv-row"><span class="lv-lab">Search in</span><div class="lv-chips">'+
+    Object.keys(REGIONS).map(function(k){return '<button type="button" class="lv-chip'+(k===st.region?' active':'')+'" data-region="'+k+'">'+esc(REGIONS[k].l)+'</button>';}).join('')+'</div></div>'+
+    '<div class="lv-links">'+links.map(function(l){return '<a class="lv-btn lv-btn-pri" href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';}).join('')+'</div>'+
+    '<div class="lv-sep">Live listings<span>Remote and Europe-leaning boards (Remotive, Arbeitnow). For local roles use the search buttons above.</span></div>';
+  var list=Q?st.items.filter(function(it){return match(it,Q);}):st.items;
+  if(st.loading&&!st.items.length) h+=skeleton();
+  else if(st.err&&!st.items.length) h+=errBox({},st.err==='offline');
+  else if(!st.at) h+='<div class="lv-empty">Loads the first time you open this panel.</div>';
+  else if(!list.length) h+='<div class="lv-empty">'+(Q?'No matches for “'+esc(Q)+'” in these listings.':'No listings matched this role right now. Try another role or use the search buttons.')+'</div>';
+  else h+=listHTML(list,'jobs',st);
+  bc.innerHTML=h+footHTML(p,st,'listings');
+  setCount('jobs',st.items.length?(Q?list.length+'/'+st.items.length:st.items.length):'–');
+}
+function renderSaved(){
+  var bc=document.getElementById('lv-bc-saved'); if(!bc) return;
+  var all=getSaved(), list=Q?all.filter(function(it){return match(it,Q);}):all, h;
+  if(!all.length) h='<div class="lv-empty">Nothing saved yet. Expand any story or job and press ☆ Save.</div>';
+  else if(!list.length) h='<div class="lv-empty">No saved items match “'+esc(Q)+'”.</div>';
+  else h=list.map(function(it){return itemHTML(it,'saved');}).join('');
+  if(all.length) h+='<div class="lv-foot"><span>'+all.length+' saved in this browser</span><span><button type="button" data-act="copysaved">Copy as list</button> · <button type="button" data-act="clearsaved">Clear all</button></span></div>';
+  bc.innerHTML=h; setCount('saved',all.length||'0');
+}
+function renderSources(){
+  var bc=document.getElementById('lv-bc-sources'); if(!bc) return;
+  var h='', n=0;
+  SRC.forEach(function(g){
+    var items=g[1].filter(function(l){return match({title:l[0],desc:l[2],src:g[0]},Q);});
+    if(!items.length) return; n+=items.length;
+    h+='<div class="lv-sg"><h5>'+esc(g[0])+'</h5><div class="lv-lk">'+items.map(function(l){return '<a class="lv-link" href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer"><b>'+esc(l[0])+' ↗</b><span>'+esc(l[2])+'</span></a>';}).join('')+'</div></div>';
+  });
+  bc.innerHTML=h||'<div class="lv-empty">No sources match “'+esc(Q)+'”.</div>';
+  setCount('sources',Q?n+'/'+SRC_N:SRC_N);
+}
+function fxOptions(sel){return FXALL.filter(function(c){return c==='USD'||(FX.rates&&FX.rates[c]);}).map(function(c){return '<option'+(c===sel?' selected':'')+'>'+c+'</option>';}).join('');}
+function renderFXCore(){
+  var bc=document.getElementById('lv-bc-fx'); if(!bc) return;
+  if(FX.loading&&!FX.rates){bc.innerHTML='<div class="lv-fx" aria-hidden="true">'+FXC.map(function(){return '<div class="lv-tile"><div class="lv-sk" style="margin:6px 0"></div></div>';}).join('')+'</div>';return;}
+  if(!FX.rates){
+    bc.innerHTML=FX.err?'<div class="lv-err"><b>'+(FX.err==='offline'?'You are offline':'Couldn’t load exchange rates')+'</b>The rates service may be busy or blocked on your network.<div class="lv-acts"><button type="button" class="lv-btn" data-act="refresh">↻ Try again</button></div></div>':'<div class="lv-empty">Loads the first time you open this panel.</div>';
+    setCount('fx','–');return;
+  }
+  bc.innerHTML='<div class="lv-fx">'+FXC.filter(function(c){return FX.rates[c];}).map(function(c){return '<div class="lv-tile"><i>1 USD =</i><b>'+fmtNum(FX.rates[c])+'</b><span>'+c+'</span></div>';}).join('')+'</div>'+
+    '<div class="lv-conv"><input id="lvAmt" type="number" min="0" step="any" value="'+esc(FX.amt)+'" aria-label="Amount"/>'+
+    '<select id="lvFrom" aria-label="From currency">'+fxOptions(FX.from)+'</select><button type="button" class="lv-btn" data-act="swap" aria-label="Swap currencies">⇄</button>'+
+    '<select id="lvTo" aria-label="To currency">'+fxOptions(FX.to)+'</select><span class="lv-out" id="lvFxOut"></span></div>'+
+    '<div class="lv-foot"><span>Rates for '+esc(FX.upd||hhmm(FX.at))+' · indicative, not for contract pricing</span><span>Source: open.er-api.com</span></div>';
+  fxConv(); setCount('fx',FXC.length+' pairs');
+}
+
+/* ---------- DIESEL PER KM · EU Weekly Oil Bulletin (pump prices incl. taxes) ---------- */
+var FUEL={rows:null,asOf:'',at:0,err:null,loading:false,lpk:0.32,manual:NaN};
+var WOB_PAGE='https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en';
+var WOB_FALLBACK='https://energy.ec.europa.eu/document/download/264c2d0f-f161-4ea3-a777-78faae59bea0_en?filename=Weekly%20Oil%20Bulletin%20Weekly%20prices%20with%20Taxes%20-%202026-09-21.xlsx';
+var WOB_COUNTRIES={'austria':'Austria','belgium':'Belgium','bulgaria':'Bulgaria','croatia':'Croatia','cyprus':'Cyprus','czechia':'Czechia','czech republic':'Czechia','denmark':'Denmark','estonia':'Estonia','finland':'Finland','france':'France','germany':'Germany','greece':'Greece','hungary':'Hungary','ireland':'Ireland','italy':'Italy','latvia':'Latvia','lithuania':'Lithuania','luxembourg':'Luxembourg','malta':'Malta','netherlands':'Netherlands','the netherlands':'Netherlands','poland':'Poland','portugal':'Portugal','romania':'Romania','slovakia':'Slovakia','slovenia':'Slovenia','spain':'Spain','sweden':'Sweden'};
+function wobNorm(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();}
+/* try the address directly, then through each proxy in turn */
+function fetchAny(u,kind){
+  var list=[u,'https://corsproxy.io/?'+encodeURIComponent(u),'https://api.allorigins.win/raw?url='+encodeURIComponent(u)], i=0;
+  function go(){
+    if(i>=list.length) return Promise.reject(new Error('blocked'));
+    var x=list[i++];
+    return ft(x,20000,kind).catch(go);
+  }
+  return go();
+}
+/* find the current "with taxes" XLSX link on the bulletin page; fall back to the last known address */
+function findWOBUrl(){
+  return fetchAny(WOB_PAGE,'text').then(function(html){
+    var re=/href="([^"]+)"/gi, m, found=null;
+    while((m=re.exec(html))){
+      var h=m[1].replace(/&amp;/g,'&'), d=h;
+      try{d=decodeURIComponent(h);}catch(e){}
+      if(/xlsx/i.test(d)&&/with/i.test(d)&&/tax/i.test(d)&&!/without/i.test(d)){found=new URL(h,WOB_PAGE).href;break;}
+    }
+    return found||WOB_FALLBACK;
+  }).catch(function(){return WOB_FALLBACK;});
+}
+function ensureXLSX(){
+  if(window.XLSX) return Promise.resolve();
+  return new Promise(function(res,rej){
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload=function(){window.XLSX?res():rej(new Error('xlsx'));};
+    s.onerror=function(){rej(new Error('xlsx-cdn'));};
+    document.head.appendChild(s);
+  });
+}
+function wobDateOf(v){
+  if(v instanceof Date) return isNaN(v)?null:v;
+  if(typeof v==='number'&&v>40000&&v<60000) return new Date((v-25569)*86400000);
+  if(typeof v==='string'){var m=v.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return new Date(+m[1],+m[2]-1,+m[3]);}
+  return null;
+}
+function parseWOB(buf){
+  var wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});
+  for(var si=0;si<wb.SheetNames.length;si++){
+    var A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[si]],{header:1,raw:true,defval:null});
+    var hdr=null;
+    for(var r=0;r<A.length&&!hdr;r++){
+      var row=A[r]||[];
+      for(var c=0;c<row.length;c++){
+        var t=wobNorm(row[c]);
+        if(/gas ?oil|diesel/.test(t)&&!/heat|light|without/.test(t)){hdr={r:r,c:c};break;}
+      }
+    }
+    if(!hdr) continue;
+    var seen={}, best=null;
+    for(var r2=hdr.r+1;r2<A.length;r2++){
+      var rw=A[r2]||[], name=null, k;
+      for(k=0;k<hdr.c&&!name;k++){name=WOB_COUNTRIES[wobNorm(rw[k])]||null;}
+      if(!name) continue;
+      var v=rw[hdr.c];
+      if(typeof v==='string') v=parseFloat(v.replace(',','.'));
+      if(typeof v!=='number'||!isFinite(v)) continue;
+      seen[name]={c:name,p:v>50?v/1000:v};   /* the bulletin reports euro per 1000 litres */
+    }
+    A.forEach(function(rw){(rw||[]).forEach(function(cell){var d=wobDateOf(cell); if(d&&d.getFullYear()>=2020&&d.getFullYear()<=2100&&(!best||d>best)) best=d;});});
+    var rows=Object.keys(seen).map(function(x){return seen[x];}).filter(function(x){return x.p>0.5&&x.p<4;});
+    if(rows.length<5) continue;             /* implausible values: try the next sheet */
+    rows.sort(function(a,b){return a.p-b.p;});
+    return {rows:rows,asOf:best?best.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''};
+  }
+  throw new Error('layout');
+}
+function loadFuel(force){
+  if(FUEL.loading) return Promise.resolve();
+  var c=store.get(SS,'lvfuel');
+  if(!force&&c&&Date.now()-c.t<6*3600e3){FUEL.rows=c.rows;FUEL.asOf=c.asOf;FUEL.at=c.t;FUEL.err=null;renderFX();setStatus();return Promise.resolve();}
+  if(!navigator.onLine){FUEL.err='offline';renderFX();return Promise.resolve();}
+  FUEL.loading=true; renderFX();
+  return findWOBUrl().then(function(u){return fetchAny(u,'buffer');})
+    .then(function(buf){return ensureXLSX().then(function(){return parseWOB(buf);});})
+    .then(function(res){FUEL.rows=res.rows;FUEL.asOf=res.asOf;FUEL.at=Date.now();FUEL.err=null;store.set(SS,'lvfuel',{t:FUEL.at,rows:res.rows,asOf:res.asOf});})
+    .catch(function(e){FUEL.err=(e&&e.message)||'fail';})
+    .then(function(){FUEL.loading=false;renderFX();setStatus();});
+}
+function fuelCalc(){
+  var o=document.getElementById('fuTop'); if(!o) return;
+  var lpk=FUEL.lpk>0?FUEL.lpk:0.32;
+  if(FUEL.rows&&FUEL.rows.length){var b=FUEL.rows[0];o.textContent='Cheapest: '+b.c+' · '+(b.p*lpk).toFixed(3)+' €/km';return;}
+  if(FUEL.manual>0){o.textContent=(FUEL.manual*lpk).toFixed(3)+' €/km at your price';return;}
+  o.textContent='Enter a diesel price';
+}
+function renderFuel(){
+  var bc=document.getElementById('lv-bc-fx'); if(!bc) return;
+  var lpk=FUEL.lpk>0?FUEL.lpk:0.32, h='<div class="lv-sep">Diesel per km · Europe <span>EU Weekly Oil Bulletin, pump prices including taxes</span></div>';
+  h+='<div class="lv-conv" style="margin-top:10px"><input id="fuLpk" type="number" min="0.1" max="0.6" step="0.01" value="'+lpk+'" aria-label="Litres per km"/><span class="lv-lab" style="min-width:0">L per km (truck)</span><span class="lv-out" id="fuTop"></span></div>';
+  if(FUEL.rows&&FUEL.rows.length){
+    h+='<div class="lv-fx" style="margin-top:12px">'+FUEL.rows.slice(0,4).map(function(r,i){
+      return '<div class="lv-tile"><i>'+(i===0?'CHEAPEST · ':'')+esc(r.c)+'</i><b>'+r.p.toFixed(3)+'</b><span>€/L</span>'+
+        '<div style="font-family:var(--mono);font-size:12px;color:var(--teal);margin-top:6px"><span class="fu-km" data-p="'+r.p+'">'+(r.p*lpk).toFixed(3)+'</span> €/km</div></div>';
+    }).join('')+'</div>';
+    h+='<details class="fu-det" style="margin-top:6px"><summary style="cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.05em;padding:8px 0">All '+FUEL.rows.length+' countries</summary>'+
+      '<div style="overflow-x:auto"><table class="inco-table"><thead><tr><th>Country</th><th>€ per litre</th><th>€ per km</th></tr></thead><tbody>'+
+      FUEL.rows.map(function(r){return '<tr><td><strong>'+esc(r.c)+'</strong></td><td>'+r.p.toFixed(3)+'</td><td class="fu-km" data-p="'+r.p+'">'+(r.p*lpk).toFixed(3)+'</td></tr>';}).join('')+
+      '</tbody></table></div></details>';
+    h+='<div class="lv-foot"><span>Prices as of '+esc(FUEL.asOf||'latest weekly bulletin')+' · refreshed weekly by the EC</span><span><a href="'+WOB_PAGE+'" target="_blank" rel="noopener noreferrer">Official bulletin ↗</a></span></div>';
+  } else {
+    if(!FUEL.loading) h+='<div class="lv-err" style="margin-top:12px"><b>'+(FUEL.err==='offline'?'You are offline':'EU diesel prices are not available right now')+'</b>Live data comes from the European Commission bulletin. Enter a price below to get €/km anyway, or try again later.<div class="lv-acts"><button type="button" class="lv-btn" data-act="fuelretry">↻ Try again</button><a class="lv-btn" href="'+WOB_PAGE+'" target="_blank" rel="noopener noreferrer">Official bulletin ↗</a></div></div>';
+    h+='<div class="lv-conv" style="margin-top:10px"><input id="fuMan" type="number" min="0.5" max="4" step="0.001" placeholder="€ per litre" value="'+(FUEL.manual>0?FUEL.manual:'')+'" aria-label="Diesel price per litre"/><span class="lv-lab" style="min-width:0">€ per litre</span></div>';
+  }
+  bc.insertAdjacentHTML('beforeend',h);
+  fuelCalc();
+}
+function renderFX(){renderFXCore();renderFuel();}
+function fxConv(){
+  var o=document.getElementById('lvFxOut'); if(!o||!FX.rates) return;
+  var r=FX.rates, a=parseFloat(FX.amt);
+  if(isNaN(a)||!r[FX.from]||!r[FX.to]){o.textContent='—';return;}
+  o.textContent=fmtNum(a/r[FX.from]*r[FX.to])+' '+FX.to;
+}
+function renderPanel(id){
+  var t=P[id].type;
+  if(t==='feed') renderFeed(id); else if(t==='jobs') renderJobs(); else if(t==='fx') renderFX(); else if(t==='saved') renderSaved(); else if(t==='rules') renderRules(); else renderSources();
+}
+function rerenderAll(){ORDER.forEach(function(id){if(id!=='fx')renderPanel(id);});}
+function spin(id,on){var b=root.querySelector('.lv-panel[data-id="'+id+'"] .lv-rf');if(b)b.classList.toggle('spin',on);}
+function setStatus(){
+  var el=$('#lvStatus'), tx=$('#lvStatusTxt'), last=FX.at||0;
+  Object.keys(ST).forEach(function(k){if(ST[k].at>last)last=ST[k].at;});
+  el.classList.remove('on','off');
+  if(!navigator.onLine){el.classList.add('off');tx.textContent='Offline — live feeds paused';return;}
+  if(last){el.classList.add('on');tx.textContent='Live · updated '+hhmm(last);}
+  else tx.textContent='Loads when you scroll here';
+}
+
+/* ---------- loaders ---------- */
+function loadFeed(id,force){
+  var p=P[id], st=ST[id];
+  if(st.loading) return Promise.resolve();
+  var c=store.get(SS,'lvc:'+id);
+  if(!force&&c&&Date.now()-c.t<TTL){st.items=c.items;st.at=c.t;st.err=null;renderFeed(id);setStatus();return Promise.resolve();}
+  if(!navigator.onLine){st.err='offline';renderFeed(id);setStatus();return Promise.resolve();}
+  st.loading=true; spin(id,true); renderFeed(id);
+  return Promise.all(p.feeds.map(function(f){return fetchFeed(f).catch(function(){return null;});})).then(function(res){
+    var ok=res.filter(function(r){return r&&r.length;});
+    if(!ok.length) throw new Error('no data');
+    var seen={}, items=[];
+    [].concat.apply([],ok).sort(function(a,b){return (b.desc?1:0)-(a.desc?1:0);}).forEach(function(it){if(!seen[it.k]){seen[it.k]=1;items.push(it);}});
+    items.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+    st.items=items.slice(0,24); st.at=Date.now(); st.err=null; st.retried=false; st.shown=STEP;
+    store.set(SS,'lvc:'+id,{t:st.at,items:st.items});
+  }).catch(function(e){st.err=(e&&e.message)||'fail';}).then(function(){st.loading=false;spin(id,false);renderFeed(id);setStatus();if(st.err&&!st.items.length&&!st.retried){st.retried=true;setTimeout(function(){loadFeed(id,true);},4000);}});
+}
+function jobsArb(force){
+  var c=store.get(LS,'lvj:arb');
+  if(!force&&c&&Date.now()-c.t<JOB_TTL) return Promise.resolve(c.items);
+  return ft('https://www.arbeitnow.com/api/job-board-api',12000,'json').then(function(j){
+    var items=(j.data||[]).map(function(x){return {title:strip(x.title),link:x.url,ts:(x.created_at||0)*1000,src:x.company_name||'Company',cta:'View job',jobKey:x.slug||x.company_name,
+      desc:clip(strip(x.description),320),tags:(x.tags||[]).join(' '),
+      sub:[x.location,x.remote?'Remote':'',(x.job_types||[]).join(', '),'via Arbeitnow'].filter(Boolean).join(' · ')};});
+    store.set(LS,'lvj:arb',{t:Date.now(),items:items}); return items;
+  }).catch(function(){return c?c.items:null;});
+}
+function jobsRem(role,id,force){
+  var key='lvj:rem:'+id, c=store.get(LS,key);
+  if(!force&&c&&Date.now()-c.t<JOB_TTL) return Promise.resolve(c.items);
+  return ft('https://remotive.com/api/remote-jobs?limit=40&search='+encodeURIComponent(role.q),12000,'json').then(function(j){
+    var items=(j.jobs||[]).map(function(x){return {title:strip(x.title),link:x.url,ts:pd(x.publication_date),src:x.company_name||'Company',cta:'View job',jobKey:String(x.id||x.company_name),
+      desc:clip(strip(x.description),320),tags:(x.tags||[]).join(' ')+' '+(x.category||''),
+      sub:[x.candidate_required_location,String(x.job_type||'').replace(/_/g,' '),x.salary,'via Remotive'].filter(Boolean).join(' · ')};});
+    store.set(LS,key,{t:Date.now(),items:items}); return items;
+  }).catch(function(){return c?c.items:null;});
+}
+function loadJobs(force){
+  var st=ST.jobs;
+  if(st.loading) return Promise.resolve();
+  if(!navigator.onLine){st.err='offline';renderJobs();setStatus();return Promise.resolve();}
+  var id=st.role, role=ROLES[id];
+  st.loading=true; spin('jobs',true); renderJobs();
+  return Promise.all([jobsArb(force),jobsRem(role,id,force)]).then(function(r){
+    if(r[0]===null&&r[1]===null) throw new Error('fail');
+    var seen={}, items=[];
+    [].concat(r[0]||[],r[1]||[]).forEach(function(j){
+      var it=finish(j); if(!it||seen[it.k]) return;
+      if(!role.re.test(it.title+' '+(j.tags||''))) return;
+      seen[it.k]=1; items.push(it);
+    });
+    items.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+    st.items=items.slice(0,40); st.at=Date.now(); st.err=null; st.shown=STEP;
+  }).catch(function(){st.err='fail';}).then(function(){st.loading=false;spin('jobs',false);renderJobs();setStatus();});
+}
+function loadFX(force){
+  if(FX.loading) return Promise.resolve();
+  var c=store.get(SS,'lvfx');
+  if(!force&&c&&Date.now()-c.t<30*60*1000){FX.rates=c.rates;FX.at=c.t;FX.upd=c.upd;renderFX();setStatus();return Promise.resolve();}
+  if(!navigator.onLine){FX.err='offline';renderFX();setStatus();return Promise.resolve();}
+  FX.loading=true; spin('fx',true); renderFX();
+  return ft('https://open.er-api.com/v6/latest/USD',12000,'json').then(function(j){
+    if(!j||!j.rates) throw new Error('bad');
+    FX.rates=j.rates; FX.rates.USD=1; FX.at=Date.now(); FX.err=null;
+    FX.upd=j.time_last_update_utc?String(j.time_last_update_utc).replace(/ \+0000$/,' UTC').replace(/^\w+, /,''):'';
+    store.set(SS,'lvfx',{t:FX.at,rates:FX.rates,upd:FX.upd});
+  }).catch(function(){FX.err='fail';}).then(function(){FX.loading=false;spin('fx',false);renderFX();setStatus();});
+}
+function ensure(id){
+  var t=P[id].type;
+  if(t==='feed'&&!ST[id].at&&!ST[id].loading) return loadFeed(id);
+  if(t==='jobs'&&!ST.jobs.at&&!ST.jobs.loading) return loadJobs();
+  if(t==='fx'){ if(!FX.at&&!FX.loading) loadFX(); if(!FUEL.at&&!FUEL.loading) loadFuel(); return Promise.resolve(); }
+  return Promise.resolve();
+}
+function runQueue(fns,n){
+  return new Promise(function(res){
+    var i=0,active=0,done=0; if(!fns.length) return res();
+    (function next(){
+      while(active<n&&i<fns.length){
+        active++;
+        Promise.resolve().then(fns[i++]).catch(function(){}).then(function(){active--;done++;if(done===fns.length)res();else next();});
+      }
+    })();
+  });
+}
+
+/* ---------- interaction ---------- */
+function secOf(id){return root.querySelector('.lv-panel[data-id="'+id+'"]');}
+function setOpen(sec,open){sec.classList.toggle('open',open);sec.querySelector('.lv-ph').setAttribute('aria-expanded',open);}
+function toggleItem(a){
+  var open=!a.classList.contains('open'); a.classList.toggle('open',open);
+  a.querySelector('.lv-ih').setAttribute('aria-expanded',open);
+  var s=ST[a.getAttribute('data-p')]; if(s&&s.open){if(open)s.open.add(a.getAttribute('data-k'));else s.open.delete(a.getAttribute('data-k'));}
+}
+function findItem(pid,k){
+  var pool=pid==='saved'?getSaved():(ST[pid]&&ST[pid].items)||[], r=null;
+  pool.forEach(function(x){if(x.k===k)r=x;}); return r;
+}
+function copyText(s,btn){
+  function done(){var o=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=o;},1400);}
+  function fb(){var ta=document.createElement('textarea');ta.value=s;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done,fb); else fb();
+}
+function refreshPanel(id){
+  var t=P[id].type;
+  if(t==='feed') return loadFeed(id,true); if(t==='jobs') return loadJobs(true); if(t==='fx'){loadFuel(true);return loadFX(true);}
+  return Promise.resolve();
+}
+function act(el){
+  var a=el.getAttribute('data-act'), sec=el.closest('.lv-panel'), id=sec?sec.getAttribute('data-id'):'';
+  if(a==='refresh'){ if(!sec.classList.contains('open')) setOpen(sec,true); refreshPanel(id); }
+  else if(a==='more'){ ST[id].shown+=STEP; renderPanel(id); }
+  else if(a==='save'||a==='copy'){
+    var art=el.closest('.lv-item'), it=findItem(art.getAttribute('data-p'),art.getAttribute('data-k')); if(!it) return;
+    if(a==='save') toggleSave(it); else copyText(it.link,el);
+  }
+  else if(a==='fuelretry'){ loadFuel(true); }
+  else if(a==='swap'){var f=FX.from;FX.from=FX.to;FX.to=f;renderFX();}
+  else if(a==='clearsaved'){ if(confirm('Remove all saved items?')){store.set(LS,'lv_saved',[]);syncSaved();} }
+  else if(a==='copysaved'){ copyText(getSaved().map(function(x){return '• '+x.title+' — '+x.link;}).join('\n'),el); }
+}
+root.addEventListener('click',function(e){
+  var t=e.target, el;
+  if((el=t.closest('.lv-ph'))){var s=el.closest('.lv-panel'),id=s.getAttribute('data-id'),open=!s.classList.contains('open');setOpen(s,open);if(open)ensure(id);return;}
+  if((el=t.closest('.lv-ih'))){toggleItem(el.closest('.lv-item'));return;}
+  if((el=t.closest('[data-role]'))){ST.jobs.role=el.getAttribute('data-role');store.set(LS,'lv_role',ST.jobs.role);ST.jobs.at=0;ST.jobs.items=[];loadJobs();return;}
+  if((el=t.closest('[data-region]'))){ST.jobs.region=el.getAttribute('data-region');store.set(LS,'lv_region',ST.jobs.region);renderJobs();return;}
+  if((el=t.closest('[data-rg]'))){RG.reg=el.getAttribute('data-rg');renderRules();return;}
+  if((el=t.closest('[data-act]'))){act(el);return;}
+});
+root.addEventListener('input',function(e){
+  if(e.target.id==='lvAmt'){FX.amt=e.target.value;fxConv();}
+  if(e.target.id==='fuLpk'){FUEL.lpk=parseFloat(e.target.value)||0.32;document.querySelectorAll('#live .fu-km').forEach(function(td){td.textContent=(parseFloat(td.getAttribute('data-p'))*FUEL.lpk).toFixed(3);});fuelCalc();}
+  if(e.target.id==='fuMan'){FUEL.manual=parseFloat(e.target.value);fuelCalc();}
+  if(e.target.id==='rcDist'){RG.dist=e.target.value;rlCalc();}
+  if(e.target.id==='rcSpd'){RG.spd=e.target.value;rlCalc();}
+});
+root.addEventListener('change',function(e){
+  if(e.target.id==='lvFrom'){FX.from=e.target.value;fxConv();}
+  if(e.target.id==='lvTo'){FX.to=e.target.value;fxConv();}
+  if(e.target.id==='rcReg'){RG.reg=e.target.value;renderRules();}
+});
+var qT=null;
+$('#lvQ').addEventListener('input',function(e){
+  var v=e.target.value.trim().toLowerCase(); clearTimeout(qT);
+  qT=setTimeout(function(){Q=v;rerenderAll();},150);
+});
+$('#lvExp').addEventListener('click',function(){
+  var fns=[]; ORDER.forEach(function(id){setOpen(secOf(id),true);fns.push(function(){return ensure(id);});}); runQueue(fns,3);
+});
+$('#lvCol').addEventListener('click',function(){ORDER.forEach(function(id){setOpen(secOf(id),false);});});
+$('#lvRefresh').addEventListener('click',function(){
+  var fns=[]; ORDER.forEach(function(id){
+    var t=P[id].type; if(t==='feed'||t==='jobs'||t==='fx'){
+      var loaded=t==='feed'?ST[id].at:t==='jobs'?ST.jobs.at:FX.at;
+      if(loaded||secOf(id).classList.contains('open')) fns.push(function(){return refreshPanel(id);});
+    }
+  }); runQueue(fns,3);
+});
+function tick(){
+  if(document.hidden||!navigator.onLine) return;
+  var fns=[]; TOPICS.forEach(function(t){if(ST[t.id].at&&secOf(t.id).classList.contains('open')) fns.push(function(){return loadFeed(t.id,true);});});
+  if(FX.at&&Date.now()-FX.at>3600e3) fns.push(function(){return loadFX(true);});
+  runQueue(fns,3);
+}
+function setAuto(on){
+  AUTO=on; store.set(LS,'lv_auto',on?1:0);
+  var b=$('#lvAuto'); b.setAttribute('aria-pressed',on?'true':'false'); b.textContent='Auto-refresh: '+(on?'on':'off');
+  clearInterval(timer); if(on) timer=setInterval(tick,TTL);
+}
+$('#lvAuto').addEventListener('click',function(){setAuto(!AUTO);});
+window.addEventListener('offline',setStatus);
+window.addEventListener('online',function(){setStatus();tick();});
+
+/* ---------- build + lazy start ---------- */
+grid.innerHTML=ORDER.map(function(id){
+  var p=P[id], open=!!p.open;
+  return '<div class="lv-panel lv-a-'+p.accent+(p.wide?' lv-wide':'')+(open?' open':'')+'" data-id="'+id+'" data-type="'+p.type+'">'+
+    '<div class="lv-head"><button type="button" class="lv-ph" aria-expanded="'+open+'" aria-controls="lv-b-'+id+'"><span class="lv-ico" aria-hidden="true">'+p.ico+'</span>'+
+    '<span class="lv-tt"><b>'+esc(p.name)+'</b><small>'+esc(p.sub)+'</small></span><span class="lv-count" id="lv-c-'+id+'">–</span><span class="lv-chev" aria-hidden="true">▾</span></button>'+
+    (p.refresh===false?'':'<button type="button" class="lv-rf" data-act="refresh" aria-label="Refresh '+esc(p.name)+'" title="Refresh"><span>↻</span></button>')+'</div>'+
+    '<div class="lv-body" id="lv-b-'+id+'"><div class="lv-bi"><div class="lv-bc" id="lv-bc-'+id+'"></div></div></div></div>';
+}).join('');
+ORDER.forEach(renderPanel);
+setAuto(AUTO); setStatus();
+
+var started=false;
+function start(){
+  if(started) return; started=true;
+  runQueue(ORDER.filter(function(id){return secOf(id).classList.contains('open');}).map(function(id){return function(){return ensure(id);};}),3);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();start();}},{rootMargin:'300px 0px'});
+  io.observe(root);
+} else start();
+})();
 </script>
 
 </body>
