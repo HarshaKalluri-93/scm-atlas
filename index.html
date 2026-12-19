@@ -97,7 +97,7 @@ section{padding:80px 60px;}
 .section-sub{font-size:16px;color:var(--text2);max-width:600px;}
 
 /* MODULE GRID */
-.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;}
 .module-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:28px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;text-decoration:none;color:inherit;display:block;}
 .module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:.25s;}
 .module-card:hover{border-color:var(--amber);transform:translateY(-3px);background:var(--panel2);}
@@ -130,7 +130,7 @@ section{padding:80px 60px;}
 .badge.teal{border-color:var(--teal);color:var(--teal);}
 
 /* CHEAT SHEET SECTION */
-.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;}
 .cheat-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
 .cheat-header{background:var(--panel2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
 .cheat-header-title{font-family:var(--cond);font-size:15px;font-weight:700;color:#fff;letter-spacing:.03em;}
@@ -142,7 +142,7 @@ section{padding:80px 60px;}
 .term-def{font-size:13px;color:var(--text2);line-height:1.5;}
 
 /* CASE STUDIES */
-.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:24px;}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:24px;}
 .case-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:.25s;}
 .case-card:hover{border-color:var(--teal);transform:translateY(-3px);}
 .case-banner{height:120px;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-size:52px;font-weight:700;position:relative;overflow:hidden;}
@@ -189,7 +189,7 @@ section{padding:80px 60px;}
 .search-input::placeholder{color:var(--text3);}
 
 /* KPI CARDS */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:32px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:16px;margin-bottom:32px;}
 .kpi-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center;}
 .kpi-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--amber);margin-bottom:4px;}
 .kpi-label{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;}
@@ -258,7 +258,7 @@ footer{background:var(--navy2);border-top:1px solid var(--border);padding:40px 6
 .map-row-gap{height:12px;}
 
 /* PRIMER CARDS */
-.primer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.primer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;}
 .primer-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;transition:.2s;}
 .primer-card:hover{border-color:rgba(var(--acc-rgb),.35);background:var(--panel2);}
 .primer-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
@@ -268,7 +268,7 @@ footer{background:var(--navy2);border-top:1px solid var(--border);padding:40px 6
 .primer-tag{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
 
 /* TEMPLATES */
-.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;}
 .tmpl-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:.25s;display:flex;flex-direction:column;}
 .tmpl-card:hover{border-color:var(--amber);transform:translateY(-3px);background:var(--panel2);}
 .tmpl-card-top{padding:22px 22px 16px;flex:1;}
@@ -328,7 +328,7 @@ footer{background:var(--navy2);border-top:1px solid var(--border);padding:40px 6
 .transport-step-desc{font-size:12px;color:var(--text3);line-height:1.5;}
 .transport-step-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--amber);font-size:16px;z-index:2;background:var(--navy);padding:2px;line-height:1;}
 .transport-step:last-child .transport-step-arrow{display:none;}
-.transport-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.transport-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:16px;}
 .transport-card{background:var(--navy2);border:1px solid var(--border);border-radius:6px;padding:16px 18px;transition:.2s;}
 .transport-card:hover{border-color:rgba(var(--acc-rgb),.35);background:var(--panel2);}
 .transport-card-icon{font-size:20px;margin-bottom:8px;}
@@ -340,12 +340,12 @@ footer{background:var(--navy2);border-top:1px solid var(--border);padding:40px 6
 .ttag-blue{background:rgba(52,152,219,.1);color:var(--blue);border:1px solid rgba(52,152,219,.2);}
 .ttag-red{background:rgba(231,76,60,.1);color:var(--red);border:1px solid rgba(231,76,60,.2);}
 .ttag-purple{background:rgba(155,89,182,.1);color:#a78bfa;border:1px solid rgba(155,89,182,.2);}
-.transport-compare{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px;}
+.transport-compare{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px;margin-top:16px;}
 .transport-compare-card{background:var(--navy2);border:1px solid var(--border);border-radius:6px;padding:16px;text-align:center;}
 .transport-compare-card .val{font-family:var(--mono);font-size:20px;font-weight:700;margin:6px 0 2px;}
 .transport-compare-card .lbl{font-size:12px;color:var(--text2);}
 .transport-compare-card .sub{font-size:11px;color:var(--text3);margin-top:4px;}
-.bid-flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;margin:16px 0;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.bid-flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:0;margin:16px 0;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
 .bid-step{padding:16px 18px;background:var(--navy2);border-right:1px solid var(--border);position:relative;}
 .bid-step:last-child{border-right:none;}
 .bid-step-num{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.1em;margin-bottom:4px;}
@@ -380,7 +380,7 @@ footer{background:var(--navy2);border-top:1px solid var(--border);padding:40px 6
 .leg-detail p{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:10px;}
 .leg-detail p:last-child{margin-bottom:0;}
 .leg-detail strong{color:var(--text);}
-.leg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px;}
+.leg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px;margin-top:14px;}
 .leg-mini{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:11px 13px;}
 .leg-mini .k{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
 .leg-mini .v{font-size:12px;color:var(--text2);line-height:1.55;}
@@ -459,7 +459,7 @@ html{scroll-padding-top:72px;}
 
 /* COMPARE & CONNECT */
 .dm-card .term-abbr{min-width:104px;}
-.dm-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px;}
+.dm-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:14px;}
 .dm-lists .k{font-family:var(--mono);font-size:9px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
 .dm-lists ul{list-style:none;}
 .dm-lists li{font-size:12px;color:var(--text2);line-height:1.55;padding:6px 0;border-bottom:1px solid rgba(37,48,80,.5);}
@@ -574,7 +574,7 @@ html{scroll-padding-top:72px;}
 
 .lv-sg{margin-top:16px;}
 .lv-sg h5{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
-.lv-lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;}
+.lv-lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:8px;}
 .lv-link{display:block;text-decoration:none;background:var(--navy2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;transition:.2s;}
 .lv-link:hover{border-color:var(--teal);transform:translateY(-1px);}
 .lv-link b{display:block;font-family:var(--cond);font-size:15px;color:#fff;letter-spacing:.02em;}
@@ -598,7 +598,7 @@ html{scroll-padding-top:72px;}
   .lv-status.on .lv-dot,.lv-rf.spin span,.lv-sk{animation:none;}
 }
 
-.rl-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:10px;}
+.rl-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:8px;margin-top:10px;}
 .rl-list li{background:var(--navy2);border:1px solid var(--border);border-left:2px solid var(--blue);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--text2);line-height:1.55;}
 
 /* ===== v1.1 ADDITIONS ===== */
@@ -679,6 +679,51 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
 .sup-later{margin-top:14px;background:none;border:none;color:var(--text3);font-size:13px;cursor:pointer;}
 .sup-later:hover{color:var(--text2);}
 .footer-coffee{background:none;border:none;color:var(--amber);cursor:pointer;font:inherit;text-decoration:underline;}
+
+/* ===== assessment ===== */
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:36px;}
+.quiz-card{text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px;cursor:pointer;color:var(--text);font-family:var(--sans);transition:.2s;}
+.quiz-card:hover{border-color:var(--amber);transform:translateY(-2px);}
+.quiz-card .qi{font-size:28px;line-height:1;}
+.quiz-card h4{font-family:var(--cond);font-size:20px;color:#fff;margin:10px 0 4px;}
+.quiz-card p{font-size:13.5px;color:var(--text2);line-height:1.5;}
+.quiz-card .qm{font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:12px;}
+.quiz-card .qm b{color:var(--teal);font-weight:400;}
+.quiz-card.mixed{border-color:rgba(var(--acc-rgb),.55);background:linear-gradient(135deg,var(--panel),rgba(var(--acc-rgb),.1));}
+.quiz-box{max-width:760px;margin:36px auto 0;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:28px;}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;color:var(--text2);margin-bottom:10px;}
+.quiz-bar{height:6px;background:var(--navy);border-radius:3px;overflow:hidden;margin-bottom:22px;}
+.quiz-bar i{display:block;height:100%;background:var(--amber);transition:width .3s;}
+.quiz-q{font-family:var(--cond);font-size:clamp(22px,3vw,28px);color:#fff;line-height:1.25;margin-bottom:20px;}
+.quiz-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:13px 15px;margin-bottom:10px;color:var(--text);font-family:var(--sans);font-size:15.5px;line-height:1.45;cursor:pointer;transition:.15s;}
+.quiz-opt:hover:not(:disabled){border-color:var(--amber);}
+.quiz-opt b{font-family:var(--mono);color:var(--amber);flex:0 0 auto;}
+.quiz-opt.ok{border-color:var(--teal);background:rgba(0,201,167,.12);}
+.quiz-opt.bad{border-color:var(--red);background:rgba(231,76,60,.12);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-why{margin:14px 0 4px;padding:12px 14px;border-left:3px solid var(--teal);background:rgba(0,201,167,.07);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0;}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.quiz-btn{background:var(--amber);color:var(--navy);font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:11px 22px;border:1px solid var(--amber);border-radius:6px;cursor:pointer;transition:.2s;}
+.quiz-btn:hover{background:var(--amber2);}
+.quiz-btn.ghost{background:transparent;color:var(--text);border-color:var(--border);}
+.quiz-btn.ghost:hover{border-color:var(--amber);color:var(--amber);}
+.quiz-score{text-align:center;}
+.quiz-score .big{font-family:var(--cond);font-size:80px;font-weight:700;color:var(--amber);line-height:1;}
+.quiz-score .lvl{font-family:var(--cond);font-size:26px;color:#fff;margin:6px 0;}
+.quiz-score p{color:var(--text2);max-width:520px;margin:6px auto;}
+.quiz-bk{margin:22px 0 4px;text-align:left;}
+.quiz-bk div{display:grid;grid-template-columns:minmax(120px,200px) 1fr 52px;gap:10px;align-items:center;font-size:13.5px;color:var(--text2);margin-bottom:8px;}
+.quiz-bk i{display:block;height:8px;border-radius:4px;background:var(--navy);position:relative;overflow:hidden;}
+.quiz-bk i s{position:absolute;inset:0 auto 0 0;background:var(--teal);}
+.quiz-rev{margin-top:22px;text-align:left;}
+.quiz-rev h4{font-family:var(--cond);font-size:20px;color:#fff;margin-bottom:10px;}
+.quiz-rev details{background:var(--navy);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;padding:11px 14px;}
+.quiz-rev summary{cursor:pointer;color:var(--text);font-size:14.5px;}
+.quiz-rev details p{margin:8px 0 0;font-size:13.5px;color:var(--text2);line-height:1.5;}
+.quiz-rev .r{color:var(--red);}.quiz-rev .g{color:var(--teal);}
+.sup-later.sup-go{display:block;width:100%;background:var(--amber);color:var(--navy);font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:12px;border-radius:6px;margin-top:12px;}
+.sup-later.sup-go:hover{background:var(--amber2);color:var(--navy);}
+@media(max-width:600px){.quiz-box{padding:20px 16px;}.quiz-bk div{grid-template-columns:100px 1fr 46px;}}
 </style>
 </head>
 <body>
@@ -696,6 +741,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="nav-more">
       <button class="nav-more-btn" aria-haspopup="true" aria-expanded="false">More ▾</button>
       <div class="nav-more-menu">
+        <a href="#assessment">Assessment ✦</a>
         <a href="#process">Process</a>
         <a href="#scm-map">SCM Map</a>
         <a href="#compare">Compare</a>
@@ -737,6 +783,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
   <a href="#kpis" onclick="closeMobileMenu()">KPIs</a>
   <a href="#interview" onclick="closeMobileMenu()">Interview Prep</a>
   <a href="#templates" onclick="closeMobileMenu()">Templates</a>
+  <a href="#assessment" onclick="closeMobileMenu()">✦ Assessment</a>
   <a href="#" onclick="closeMobileMenu();openSearch();return false;">🔍 Search</a>
   <a href="#" onclick="closeMobileMenu();openSupport();return false;">☕ Support this project</a>
   <a href="#" onclick="closeMobileMenu();sendFeedback();return false;">✉ Send feedback</a>
@@ -777,6 +824,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="hero-btns animate-in delay-4">
       <a href="#primer" class="btn-primary">Start Here →</a>
       <a href="#modules" class="btn-outline">All Modules</a>
+      <a href="#assessment" class="btn-outline">Test Yourself</a>
     </div>
   </div>
 </div>
@@ -2067,7 +2115,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="transport-block">
       <div class="transport-block-title">📖 Block 1 — Key Terms at a Glance</div>
       <div class="transport-block-sub">The essential vocabulary for transport planning and carrier management.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0;">
         <div class="cheat-card" style="border-radius:0;border:none;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
           <div class="cheat-body">
             <div class="term-row"><div class="term-abbr">FTL</div><div class="term-def">Full Truckload — one shipper fills the entire vehicle</div></div>
@@ -2302,7 +2350,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="transport-block">
       <div class="transport-block-title">📖 Block 2 — Key Terms at a Glance</div>
       <div class="transport-block-sub">The vocabulary of the physical journey.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0;">
         <div class="cheat-card" style="border-radius:0;border:none;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
           <div class="cheat-body">
             <div class="term-row"><div class="term-abbr">Line-Haul</div><div class="term-def">The long-distance leg between two hubs or terminals — the bulk of the mileage</div></div>
@@ -2545,7 +2593,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="transport-block">
       <div class="transport-block-title">📖 Block 3 — Key Terms at a Glance</div>
       <div class="transport-block-sub">Warehouse and dock vocabulary.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0;">
         <div class="cheat-card" style="border-radius:0;border:none;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
           <div class="cheat-body">
             <div class="term-row"><div class="term-abbr">WMS</div><div class="term-def">Warehouse Management System — controls stock, locations, and tasks</div></div>
@@ -2818,7 +2866,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="transport-block">
       <div class="transport-block-title">📖 Block 4 — Key Terms at a Glance</div>
       <div class="transport-block-sub">Planning vocabulary you will hear in every supply chain meeting.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0;">
         <div class="cheat-card" style="border-radius:0;border:none;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
           <div class="cheat-body">
             <div class="term-row"><div class="term-abbr">MRP</div><div class="term-def">Material Requirements Planning — calculates what to order or make, and when</div></div>
@@ -3064,7 +3112,7 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
     <div class="transport-block">
       <div class="transport-block-title">📖 Block 5 — Key Terms at a Glance</div>
       <div class="transport-block-sub">Exception, claims, and obsolescence vocabulary.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0;">
         <div class="cheat-card" style="border-radius:0;border:none;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
           <div class="cheat-body">
             <div class="term-row"><div class="term-abbr">E&amp;O</div><div class="term-def">Excess &amp; Obsolete — stock beyond need or no longer sellable</div></div>
@@ -4251,6 +4299,16 @@ button.nav-tag:hover{background:var(--amber2);transform:translateY(-1px);}
 </section>
 
 <!-- DOCUMENT TEMPLATES -->
+<!-- ASSESSMENT -->
+<section id="assessment">
+  <div class="section-header">
+    <div class="section-eyebrow">Test Yourself</div>
+    <div class="section-title">SCM Knowledge Assessment</div>
+    <div class="section-sub">Pick an area, answer the questions and see how you score. Every answer comes with a short explanation, so you learn as you go.</div>
+  </div>
+  <div id="quizRoot" aria-live="polite"></div>
+</section>
+
 <section id="templates" style="background:var(--navy2);">
   <div class="section-header">
     <div class="section-eyebrow">Ready-to-Use</div>
@@ -7383,12 +7441,13 @@ window.SUPPORT_CONFIG = {
   function safeHttps(u){return /^https:\/\//i.test(u||'');}
   function mkLink(txt,href,ghost){var a=document.createElement('a');a.className='sup-btn'+(ghost?' ghost':'');a.textContent=txt;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function mkBtn(txt,fn,ghost){var b=document.createElement('button');b.className='sup-btn'+(ghost?' ghost':'');b.textContent=txt;b.addEventListener('click',function(){fn(b);});return b;}
-  window.openSupport=function(trigger){
+  window.openSupport=function(trigger,opts){
+    opts=opts||null;window.__supAfter=opts&&opts.after||null;
     var c=window.SUPPORT_CONFIG||{},box=$('#supActions');
     supLast=trigger&&trigger.focus?trigger:document.activeElement;
-    $('#supTitle').textContent=c.title||'Enjoying SCM Atlas? Help Keep It Growing!';
+    $('#supTitle').textContent=(opts&&opts.title)||c.title||'Enjoying SCM Atlas? Help Keep It Growing!';
     var mb=$('#supMsg');mb.textContent='';
-    String(c.message||'').split(/\n\s*\n/).forEach(function(t){var p=document.createElement('p');p.textContent=t.trim();mb.appendChild(p);});
+    String((opts&&opts.message)||c.message||'').split(/\n\s*\n/).forEach(function(t){var p=document.createElement('p');p.textContent=t.trim();mb.appendChild(p);});
     if(c.signature){var sg=document.createElement('p');sg.className='sup-sig';sg.textContent=c.signature;mb.appendChild(sg);}
     box.textContent='';
     var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -7404,8 +7463,10 @@ window.SUPPORT_CONFIG = {
       }
       // optional tap-to-pay link; many UPI apps block these from websites, so it is OFF unless you set upiDeepLink:true
       if(mobile&&c.upiDeepLink)box.appendChild(mkLink('☕ Pay via UPI','upi://pay?pa='+encodeURIComponent(c.upiId)+'&pn='+encodeURIComponent(c.upiName||'')+'&cu=INR&tn='+encodeURIComponent('Coffee for SCM Atlas')));
-      box.appendChild(mkBtn('Copy UPI ID',function(b){copy(c.upiId,b,'Copy UPI ID');},hasQr));
-      var idl=document.createElement('div');idl.className='sup-id';idl.textContent='UPI ID: '+c.upiId;box.appendChild(idl);
+      if(!hasQr){ // fallback only: QR is the supported way to pay
+        box.appendChild(mkBtn('Copy UPI ID',function(b){copy(c.upiId,b,'Copy UPI ID');}));
+        var idl=document.createElement('div');idl.className='sup-id';idl.textContent='UPI ID: '+c.upiId;box.appendChild(idl);
+      }
     }
     if(safeHttps(c.revolutLink))box.appendChild(mkLink('☕ Revolut (international)',c.revolutLink,!!c.upiId&&mobile));
     if(safeHttps(c.otherLink))box.appendChild(mkLink('☕ '+(c.otherLabel||'Support'),c.otherLink,true));
@@ -7413,12 +7474,15 @@ window.SUPPORT_CONFIG = {
       var d={title:document.title,text:'Free supply chain learning hub',url:location.href};
       if(navigator.share)navigator.share(d).catch(function(){});else copy(location.href,b,'Share SCM Atlas with a friend');
     },true));
+    var lb=$('.sup-later',supOv);lb.textContent=(opts&&opts.later)||'Maybe later';lb.classList.toggle('sup-go',!!(opts&&opts.later));
     supOv.classList.add('open');
     var x=$('.sup-x',supOv);if(x)x.focus();
   };
   window.closeSupport=function(){
     if(!supOv.classList.contains('open'))return;
     supOv.classList.remove('open');store('localStorage','atlas-sup-seen',String(Date.now()));
+    var fn=window.__supAfter;window.__supAfter=null;
+    if(fn){setTimeout(fn,0);return;}
     if(supLast&&supLast.focus)supLast.focus();
   };
   var cfg=window.SUPPORT_CONFIG||{};
@@ -7445,6 +7509,124 @@ window.SUPPORT_CONFIG = {
     if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName)&&!e.target.isContentEditable){e.preventDefault();openSearch();return;}
     if(e.key==='Escape'){closeSearch();closeSupport();pop.classList.remove('open');more.classList.remove('open');}
   });
+})();
+</script>
+<script>
+/* ===== SCM ASSESSMENT ENGINE =====
+   Question format: [question, CORRECT answer, wrong1, wrong2, wrong3, explanation]
+   To add a question, append one line to an area's "q" list below; options are shuffled automatically. */
+(function(){
+  'use strict';
+  var BANK=[{"id":"fund","icon":"🔗","name":"Supply Chain Fundamentals","desc":"Core concepts every SCM professional must know","q":[["Which best defines a supply chain?","A network of organisations, people and activities that turns raw materials into products delivered to customers","Only the transport of finished goods to retailers","The purchasing department of one company","The production line inside a single factory","It spans suppliers to end customers and includes flows of materials, information and cash."],["The bullwhip effect describes…","Demand variability growing larger as you move upstream","Prices rising steadily towards the customer","Trucks arriving at a dock in waves","Lead times shrinking over time","Small swings in retail demand become big swings at suppliers."],["The classic SCOR model's core processes are…","Plan, Source, Make, Deliver, Return","Buy, Build, Box, Ship, Bill","Forecast, Order, Pack, Ship, Invoice","Design, Source, Make, Sell, Service","SCOR is the APICS/ASCM reference model for the end-to-end chain."],["A Tier 1 supplier is one that…","Supplies directly to the manufacturer","Supplies the manufacturer's suppliers","Is the manufacturer's largest customer","Only provides transport services","Tier 2 suppliers feed Tier 1; the numbering moves upstream."],["Lead time is…","The time from placing an order to receiving it","The time spent manufacturing only","How long a product stays fresh","The driving time of the truck","It includes processing, production and transit."],["A pull system produces mainly based on…","Actual customer demand or consumption","Long-range forecasts","Supplier discounts","Idle machine capacity","Kanban is a classic pull mechanism."],["Postponement means…","Delaying final customisation until demand is known","Delaying supplier payments","Holding shipments to save freight","Skipping the forecast","It cuts the risk of building the wrong variant."],["Reverse logistics covers…","Returns, repair, recycling and disposal flows","Only export shipments","Moving goods between two factories","Customs clearance","Goods flow from the customer back towards the seller."],["Cash-to-cash cycle time equals…","DIO + DSO − DPO","DIO + DPO − DSO","DSO + DPO − DIO","DIO − DSO − DPO","Inventory days plus receivable days minus payable days."],["Make-to-order (MTO) is best suited to…","Customised or high-variety products","Commodities with stable, high demand","Items that must ship same day from stock","Very short shelf-life groceries","Production starts only after a customer order arrives."],["Supply chain visibility mainly means…","Seeing inventory, orders and shipments across the chain","Having a glass-walled warehouse","Publishing prices online","Seeing competitor costs","Real-time tracking enables faster decisions."],["Supply chain resilience is the ability to…","Anticipate, withstand and recover from disruptions","Always achieve the lowest unit cost","Hold the maximum possible inventory","Use only one supplier","Cost-only designs are efficient but fragile."],["The main risk of single sourcing is…","Over-dependence on one supplier if it is disrupted","Higher volumes than needed","Too many contracts to manage","Lower quality by default","Dual or multi-sourcing spreads this risk."],["Total cost of ownership (TCO) includes…","Price plus freight, quality, handling and lifecycle costs","The purchase price only","Only transport costs","Only the supplier's margin","The cheapest price is not always the cheapest total cost."],["Vertical integration means a company…","Owns more stages of its own supply chain","Outsources all production","Sells only through distributors","Operates only in one country","Examples: owning a supplier or a distribution arm."]]},{"id":"logi","icon":"🚚","name":"Logistics & Transportation","desc":"Modes, carriers, shipping documents and delivery","q":[["LTL stands for…","Less-than-truckload","Long-term lease","Last-time load","Loaded truck line","Several shippers share one trailer, each paying for the space they use."],["Intermodal transport means…","Moving cargo in one unit (e.g. a container) across two or more modes","Using only trucks from several carriers","Flying goods on two airlines","Shipping with two invoices","The container is not unpacked when switching modes."],["For bulk cargo over long overseas distances, the cheapest per tonne-km is usually…","Sea freight","Air freight","Road freight","Courier","Sea has low cost per unit but long transit times."],["A bill of lading is…","The carrier's receipt and contract of carriage, often also a document of title","A tax invoice","An insurance policy","A customs tariff schedule","Ocean B/Ls may be negotiable and control release of goods."],["A 3PL is…","A provider that runs logistics operations for a client","A company with three plants","A triple-pack of products","A third product line","Typical services: warehousing, transport, value-added services."],["A 4PL typically…","Orchestrates the supply chain and multiple 3PLs for the client","Owns the trucks","Is the same as a courier","Is the end customer","It acts as an integrator, often asset-light."],["The 'last mile' is…","The final leg from the local hub to the end customer","The first pickup from the supplier","The port-to-port ocean leg","The factory's outbound gate","It is often the costliest and most complex leg."],["Dwell time is…","Time a truck or container sits idle waiting, e.g. at a dock or port","Total transit time","Time spent driving","Time to load one pallet","High dwell time inflates cost and delays."],["A TEU is…","A twenty-foot equivalent unit","A ten-tonne equivalent unit","A temporary export unit","A truck equivalent unit","A 40-ft container is 2 TEU."],["A milk run is…","A route collecting from several suppliers on one trip","A dairy delivery","An express air service","A reverse-logistics loop","It consolidates pickups and cuts transport cost."],["Demurrage is a charge for…","Keeping a container beyond the free time at the port or terminal","Fuel price increases","Cargo insurance","Customs duty","Detention is a similar charge for the container outside the terminal."],["Cross-docking…","Moves inbound goods to outbound transport with little or no storage","Stores goods for months","Is a type of packaging","Is a quality inspection","It speeds flow and reduces handling and holding cost."],["A freight forwarder…","Arranges shipments and paperwork on behalf of shippers","Always owns the ships","Is the customs authority","Is a cargo insurer","Most forwarders are non-asset-based and buy space from carriers."],["Volumetric weight matters because…","Carriers often charge on the higher of actual or volumetric weight","It is always lower than actual weight","It only applies to liquids","It replaces the invoice value","Bulky, light parcels are billed on volume."],["FCL means…","Full container load","Fast cargo line","Freight clearance letter","Forwarder cost list","LCL means less-than-container load."]]},{"id":"wh","icon":"🏭","name":"Warehousing & Inventory","desc":"Stock control, picking, layout and inventory maths","q":[["EOQ balances…","Ordering cost against holding cost","Price against quality","Supply against demand","Lead time against transit time","EOQ = √(2DS/H) gives the cost-minimising order size."],["Safety stock protects against…","Demand and lead-time variability","Supplier price rises","Customer returns only","Warehouse rent","It is the buffer above expected demand during lead time."],["ABC analysis classifies items by…","Annual consumption value","Colour","Supplier name","Weight","A items are few but high value, so they get tighter control."],["FIFO means…","The oldest stock is used or shipped first","The newest stock is shipped first","Fixed inventory, fixed orders","Forecast-based inventory flow","It suits items with ageing or expiry risk."],["FEFO is most suitable for…","Expiry-dated goods such as food or pharma","Steel bars","Office furniture","Empty pallets","First-expired, first-out avoids write-offs."],["Reorder point equals…","Demand during lead time plus safety stock","EOQ multiplied by two","Annual demand divided by 12","Safety stock minus lead-time demand","When stock falls to this level, place an order."],["Inventory turnover is…","COGS divided by average inventory","Sales divided by cash","Average inventory divided by COGS","Purchases divided by sales","Higher turnover usually means leaner stock."],["Cycle counting is…","Counting a subset of items regularly instead of one annual full count","Counting only damaged stock","Counting pallets by truck","Counting orders per hour","It keeps inventory accuracy high without shutting down."],["A WMS…","Directs and records warehouse tasks such as putaway and picking","Plans the company's annual budget","Tracks employee payroll","Designs products","Warehouse Management System."],["Putaway is…","Moving received goods to their storage location","Picking goods for an order","Loading the outbound truck","Counting returns","It follows receiving and precedes storage."],["Slotting optimisation…","Places SKUs in the best locations based on velocity and size","Orders more slots from suppliers","Assigns dock doors to drivers","Schedules staff breaks","Fast movers go closest to the dispatch area."],["In batch picking, a picker…","Collects the same item for several orders in one trip","Picks one order from start to finish","Only picks returns","Packs while walking","It reduces travel time versus single-order picking."],["Dead stock is…","Inventory with no demand for a long time","Fast-moving inventory","Stock in transit","Safety stock","It ties up cash and space and may need write-down."],["Days of inventory on hand equals…","(Average inventory ÷ COGS) × 365","(COGS ÷ inventory) × 365","Sales ÷ inventory","Inventory ÷ sales × 12","It is the inverse view of turnover."],["In VMI (vendor-managed inventory), the…","Supplier manages the customer's stock levels","Customer ships stock to the vendor","Carrier manages the stock","Bank manages the stock","The supplier replenishes based on shared consumption data."]]},{"id":"proc","icon":"🤝","name":"Procurement & Sourcing","desc":"Buying, suppliers, contracts and negotiation","q":[["An RFQ is…","A request for quotation asking suppliers to price specified items","A request for quality audit","A return freight quote","A regional forecast quantity","It compares prices for clearly defined needs."],["Strategic sourcing is…","A structured, total-cost approach to selecting suppliers","Buying the cheapest item each time","Only emergency buying","Signing one-day contracts","It looks at value, risk and long-term relationships."],["The Kraljic matrix classifies purchases by…","Supply risk and profit impact","Price and weight","Colour and size","Lead time and distance","It gives four groups: non-critical, leverage, bottleneck, strategic."],["A purchase order (PO) is…","The buyer's formal commitment to buy","The supplier's invoice","A freight bill","A customs form","Once accepted it forms a binding contract."],["A three-way match compares…","PO, goods receipt and supplier invoice","PO, quote and contract","Invoice, bank statement and tax return","Forecast, PO and receipt","It controls payment accuracy."],["Dual sourcing means…","Using two suppliers for the same item","Paying in two currencies","Buying twice the quantity","Having two buyers sign a PO","It reduces dependence on one supplier."],["A supplier scorecard typically tracks…","Quality, delivery, cost and responsiveness","Only price","Only the supplier's profit","Only company size","It supports performance reviews."],["Spend analysis is…","Classifying what is bought, from whom and at what cost to find savings","Counting employees' expenses","Analysing sales revenue","Reviewing tax filings","It is often the first step in strategic sourcing."],["In a reverse auction…","Suppliers bid prices downward","Buyers bid prices upward","Suppliers pay the buyer","The lowest bid is hidden forever","It is used for well-specified commodities."],["A blanket order is…","One PO covering repeated deliveries over a period","A PO covering blankets","An order that is cancelled","An order from many buyers","Releases are called off against the agreed total."],["MOQ stands for…","Minimum order quantity","Maximum order quality","Monthly ordering quota","Market option quote","Suppliers set it to cover their setup costs."],["A make-or-buy decision compares…","In-house production with outsourcing","Two customers","Two warehouses","Two currencies","Costs, capability, capacity and risk all matter."],["Maverick spending is…","Buying outside approved processes or contracts","Spending on innovation","Spending on trucks","Spending from the petty-cash box only","It reduces leverage and compliance."],["Payment terms '2/10 net 30' mean…","2% discount if paid within 10 days, otherwise full amount due in 30","2 days to pay 10%","Pay 2 now and 10 later","10% discount in 2 days","The discount is worth roughly 37% annualised."],["Which is a sign of a strategic supplier relationship?","Joint planning and shared long-term goals","Frequent price-only rebids","Only spot purchases","No communication","Strategic partners collaborate beyond transactions."]]},{"id":"six","icon":"📈","name":"Six Sigma & Lean","desc":"DMAIC, waste, continuous improvement tools","q":[["DMAIC stands for…","Define, Measure, Analyze, Improve, Control","Design, Make, Assemble, Inspect, Check","Plan, Do, Check, Act, Close","Detect, Modify, Adjust, Implement, Confirm","It is the core Six Sigma problem-solving cycle."],["A Six Sigma process aims for about how many defects per million opportunities?","3.4","34","340","3,400","That is the 6σ level, allowing for a 1.5σ shift."],["Which is one of the classic Lean wastes?","Overproduction","Cross-training","Standardisation","Kaizen","Others: waiting, transport, motion, inventory, defects, over-processing, unused talent."],["Kaizen means…","Continuous, incremental improvement","A one-off redesign","A quality audit","A supplier contract","Small daily improvements by everyone."],["The 5S steps are…","Sort, Set in order, Shine, Standardise, Sustain","Plan, Pack, Pick, Ship, Sign","Scan, Store, Sell, Send, Sum","Sort, Scan, Shift, Stack, Stop","They organise the workplace for safety and efficiency."],["Takt time equals…","Available production time ÷ customer demand","Cycle time ÷ output","Setup time ÷ batch size","Lead time ÷ inventory","It sets the pace of production to match demand."],["The Pareto principle suggests…","Roughly 80% of effects come from 20% of causes","Every cause has equal impact","Defects are random","Costs fall by 20% yearly","Focus on the vital few causes."],["A fishbone (Ishikawa) diagram is used for…","Cause-and-effect analysis","Scheduling trucks","Mapping the org chart","Forecasting demand","It groups possible causes under categories."],["Kanban is…","A visual signalling system for pull production","A quality award","A Japanese accounting rule","A packaging standard","Cards or signals trigger replenishment."],["Poka-yoke means…","Mistake-proofing","Just-in-time","Waste","Standard work","It designs processes so errors cannot occur."],["Value stream mapping…","Maps material and information flow to find waste","Maps customer addresses","Maps supplier prices","Maps team structure","It highlights non-value-adding steps."],["Control charts help to…","Separate common-cause from special-cause variation","Calculate taxes","Plan shifts","Choose suppliers","They show whether a process is stable."],["Gemba means…","The actual place where work is done","A meeting room","A quality certificate","A supplier audit","Lean leaders 'go to the gemba'."],["SMED focuses on…","Reducing changeover (setup) time","Increasing batch size","Raising safety stock","Cutting headcount","Single-Minute Exchange of Die."],["A higher sigma level means…","Fewer defects","More defects","Longer lead times","Higher inventory","Process capability improves as sigma rises."]]},{"id":"trade","icon":"🌍","name":"Incoterms & Global Trade","desc":"Incoterms 2020, customs and trade documents","q":[["Incoterms are published by the…","International Chamber of Commerce (ICC)","World Trade Organization","United Nations","International Monetary Fund","They define seller and buyer responsibilities."],["The current edition of Incoterms is…","Incoterms 2020","Incoterms 2000","Incoterms 1990","Incoterms 2030","Effective since 1 January 2020."],["Under EXW, the seller…","Makes goods available at its own premises; the buyer bears most cost and risk","Delivers to the buyer's door cleared for import","Pays freight and insurance to port","Delivers on board the vessel","EXW places maximum obligation on the buyer."],["Under DDP, the seller bears…","All costs and risks to the destination, including import duty","Only the cost to the port of loading","No transport cost","Only insurance","DDP is the maximum obligation for the seller."],["Incoterms 2020 FOB applies to…","Sea and inland waterway transport only","Any mode of transport","Air freight only","Rail freight only","Use FCA for containerised or multimodal cargo."],["Under CIF, risk passes to the buyer when goods are…","Loaded on board at the port of shipment","Delivered to the buyer's warehouse","Unloaded at the port of destination","Cleared through import customs","The seller still pays freight and insurance to the named port."],["Minimum insurance under CIP in Incoterms 2020 is…","Institute Cargo Clauses (A)","Institute Cargo Clauses (C)","No insurance","Third-party only","CIF still requires only Clauses (C)."],["Which rule suits containerised, multimodal shipments?","FCA","FOB","FAS","CFR","FOB, FAS, CFR and CIF are sea and inland-waterway rules."],["A letter of credit is…","A bank's undertaking to pay the seller if compliant documents are presented","A seller's price list","A shipping schedule","A customs ruling","It reduces payment risk in international trade."],["HS codes are used to…","Classify goods for customs and duty","Track ship positions","Label pallets","Rate carriers","Harmonized System, a global product nomenclature."],["A commercial invoice is…","The seller's bill to the buyer, used for customs valuation","A tax return","A shipping label","A bank guarantee","It lists goods, value and terms."],["A certificate of origin states…","Where the goods were made","Who owns the vessel","The goods' weight","The insurance amount","It may qualify goods for preferential duty."],["Customs duty is usually calculated on…","Customs value × duty rate","Weight only","Distance travelled","Number of pallets","Rates depend on the HS classification."],["A free trade agreement…","Reduces or removes tariffs between member countries","Bans all imports","Sets world shipping prices","Replaces customs","Origin rules decide which goods qualify."],["An ATA Carnet allows…","Temporary duty-free import of goods such as samples or equipment","Permanent import without duty","Free freight","Bank financing","It is an international customs document."]]},{"id":"kpi","icon":"📊","name":"KPIs & Analytics","desc":"Metrics, formulas and performance measurement","q":[["OTIF stands for…","On Time In Full","On Target Inventory Flow","Order Tracking In Freight","Operations Timing Index Factor","It measures deliveries that are both on time and complete."],["Perfect order rate measures…","Orders delivered complete, on time, undamaged and with correct documents","Only on-time orders","The number of orders received","Orders paid in advance","It multiplies the individual success rates."],["Fill rate is…","The share of demand fulfilled from available stock","The share of pallets filled","Warehouse space used","Truck load factor","It reflects service level at order-line or unit level."],["COGS means…","Cost of goods sold","Cost of general supplies","Capacity of goods stored","Customer order growth score","It includes direct material and production cost."],["MAPE is a measure of…","Forecast error","Warehouse productivity","Carrier cost","Supplier lead time","Mean Absolute Percentage Error."],["OEE equals…","Availability × Performance × Quality","Output ÷ Energy","Orders ÷ Equipment","Availability + Performance + Quality","It shows how effectively equipment is used."],["Inventory accuracy is…","The share of records that match physical counts","Total stock value","Stock turn","Forecast precision","Low accuracy causes stockouts and overstock."],["Backorder rate is…","The share of orders that cannot be filled immediately","The share of cancelled orders","Orders returned by customers","Late payments","Backorders signal supply-demand mismatch."],["Carrying cost of inventory typically includes…","Capital, storage, insurance and obsolescence","Only warehouse rent","Only the purchase price","Only the transport cost","It is often 20–30% of inventory value per year."],["Truck utilisation measures…","Actual load compared with vehicle capacity","Driver wages","Fuel price","Route length","Higher utilisation lowers cost per unit."],["Dock-to-stock time is…","The time from receipt until goods are available for use or sale","Time to build a dock","Time to ship an order","Driver waiting time","Shorter times improve availability."],["Supplier defect rate is often expressed in…","PPM (parts per million)","Pallets per month","Prices per metre","Pickups per minute","It tracks incoming quality."],["GMROI means…","Gross margin return on inventory investment","General material reorder index","Gross metric of reverse inventory","Goods moved on route","Gross margin ÷ average inventory cost."],["SMART KPIs are…","Specific, Measurable, Achievable, Relevant, Time-bound","Simple, Manual, Annual, Regular, Timed","Strategic, Mixed, Accurate, Rated, Tested","Short, Meaningful, Adjustable, Real, Tracked","Good KPIs are clear and actionable."],["Cost per order measures…","Total fulfilment cost divided by orders shipped","Order value only","Purchase price per unit","Sales per order","It helps compare channels and processes."]]},{"id":"dem","icon":"🔮","name":"Demand Planning & S&OP","desc":"Forecasting, MRP and planning cycles","q":[["S&OP aligns…","Demand, supply and finance plans in a regular cycle","Only the sales team","Only the warehouse","Only IT systems","Sales and Operations Planning is typically monthly."],["A moving average forecast…","Averages recent periods to smooth demand","Uses only last year's number","Ignores history","Doubles the last order","It reacts slowly to trends."],["Exponential smoothing…","Gives more weight to recent observations","Gives all periods equal weight","Ignores new data","Uses only the highest value","The alpha factor controls responsiveness."],["Forecast bias means…","Consistently over- or under-forecasting","Random error only","A perfect forecast","Seasonality","Bias shows a systematic problem."],["A lower MAPE means…","A more accurate forecast","A less accurate forecast","Higher inventory","Longer lead time","MAPE measures average percentage error."],["Safety stock should rise when…","Demand variability or lead time increases","Demand becomes perfectly stable","Lead times shrink to zero","Service targets are lowered","More uncertainty needs a bigger buffer."],["Seasonality is…","A repeating pattern at regular intervals","Random noise","A permanent trend","A one-off spike","Examples: festival peaks, monsoon, holidays."],["Aggregate (family-level) forecasts are usually…","More accurate than SKU-level forecasts","Less accurate than SKU-level","Never used","Based on guesswork","Errors offset each other when aggregated."],["Sharing POS data upstream helps to…","Reduce the bullwhip effect","Raise safety stock","Increase lead time","Hide demand","Better visibility cuts distortion."],["MPS is…","The master production schedule","Material purchase sheet","Monthly profit statement","Manufacturing process standard","It states what will be produced and when."],["MRP calculates…","Material requirements from the BOM, stock and schedule","Employee salaries","Transport routes","Customer prices","Material Requirements Planning."],["A BOM is…","A list of components and quantities needed to make a product","A bill of money","A bank order","A shipping manifest","Bill of Materials."],["CPFR stands for…","Collaborative Planning, Forecasting and Replenishment","Central Purchase and Freight Rules","Cost, Price, Fill rate, Revenue","Capacity Planning for Retail","Partners share plans and forecasts."],["Demand sensing uses…","Near-term signals such as POS data to refine short-term forecasts","Only annual averages","Only supplier forecasts","Only price lists","It improves accuracy over days and weeks."],["MRP net requirements equal…","Gross requirements − on-hand − scheduled receipts (plus safety stock)","Gross requirements + on-hand","On-hand − gross requirements","Scheduled receipts only","Then rounded to MOQ or lot-size rules."]]},{"id":"ecom","icon":"🛒","name":"E-Commerce & Last-Mile","desc":"Fulfilment, delivery and returns for online retail","q":[["The last mile is usually…","The most expensive part of delivery","The cheapest part of delivery","Free for all orders","Only relevant for B2B","Dense drops, failed attempts and expectations raise cost."],["BOPIS means…","Buy online, pick up in store","Bulk order, pay in store","Back order, pack in shop","Buy offline, post in store","It links online and store inventory."],["Omnichannel retail provides…","A seamless, integrated experience across channels","Only a website","Only physical stores","Separate stock per channel","Inventory visibility is key."],["In dropshipping, the seller…","Doesn't hold stock; the supplier ships to the customer","Ships from its own warehouse","Holds all inventory","Only sells in stores","It lowers inventory risk but gives less control."],["The usual order fulfilment sequence is…","Receive, pick, pack, ship","Ship, pack, pick, receive","Pack, receive, ship, pick","Pick, ship, receive, pack","Returns come afterwards as a separate flow."],["Which category typically has the highest online return rates?","Apparel and footwear","Groceries","Books","Cement","Sizing and fit drive returns."],["COD means…","Cash on delivery","Cost of distribution","Carrier order date","Customer opt-in data","It adds handling and risk for carriers."],["A dark store is…","A site used only for fulfilling online orders","A closed store","A store with no inventory","A storage unit for returns","It enables fast quick-commerce delivery."],["Micro-fulfilment centres are…","Small sites near customers for fast online order picking","Large regional warehouses","Port terminals","Returns bins","They shorten delivery distance."],["A SKU is…","A stock keeping unit, a unique item identifier","A shipping key unit","A supplier knowledge unit","A standard kilogram unit","Each variant such as size or colour has its own SKU."],["Same-day delivery typically requires…","Inventory close to customers","Cheaper trucks only","Annual forecasting","Slower carriers","Local stock and fast processing are essential."],["RTO in Indian e-commerce means…","Return to origin: an undelivered shipment sent back to the seller","Rapid truck order","Regional tax office","Real-time order","It raises cost and damages margins."],["Peak season planning involves…","Forecasting surges, adding capacity and holding buffer stock","Reducing staff","Closing warehouses","Ignoring forecasts","Preparation prevents missed promises."],["Route optimisation reduces…","Distance, time and delivery cost","Customer orders","Fuel quality","Product range","It sequences stops efficiently."],["An order management system (OMS) …","Routes orders to the best fulfilment location","Builds the website","Designs packaging","Prints labels only","It balances speed, cost and stock availability."]]}];
+  var root=document.getElementById('quizRoot');if(!root)return;
+  var MIXED=20,S=null;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function bestAll(){try{return JSON.parse(localStorage.getItem('atlas-q-best')||'{}')||{};}catch(e){return {};}}
+  function saveBest(id,p){try{var b=bestAll();if(!(b[id]>=p)){b[id]=p;localStorage.setItem('atlas-q-best',JSON.stringify(b));}}catch(e){}}
+  function top(){var s=document.getElementById('assessment');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
+  function level(p){return p>=90?['Expert 🏆','Outstanding. You clearly know your supply chain.']:p>=75?['Advanced 🚀','Strong result. A few gaps to polish.']:p>=50?['Practitioner 👍','Solid base. Review the explanations below to level up.']:p>=30?['Developing 🌱','Good start. The Atlas modules will help you grow quickly.']:['Getting started 📘','Everyone begins somewhere. Try the modules, then retake.'];}
+
+  function home(){
+    S=null;root.textContent='';var b=bestAll();
+    var g=el('div','quiz-grid');
+    function card(id,ic,n,d,cnt,cls){
+      var c=el('button','quiz-card'+(cls||''));c.type='button';
+      c.appendChild(el('div','qi',ic));c.appendChild(el('h4','',n));c.appendChild(el('p','',d));
+      var m=el('div','qm',cnt+' questions');if(b[id]!=null){m.appendChild(document.createTextNode(' · best '));m.appendChild(el('b','',b[id]+'%'));}
+      c.appendChild(m);c.addEventListener('click',function(){start(id);});g.appendChild(c);
+    }
+    card('mixed','🎲','Mixed Challenge','Random questions from every area',MIXED,' mixed');
+    BANK.forEach(function(a){card(a.id,a.icon,a.name,a.desc,a.q.length);});
+    root.appendChild(g);
+  }
+
+  function build(id){
+    var pool=[];BANK.forEach(function(a){if(id==='mixed'||a.id===id)a.q.forEach(function(q){pool.push({a:a.name,q:q});});});
+    pool=shuffle(pool);if(id==='mixed')pool=pool.slice(0,MIXED);
+    return pool.map(function(x){var q=x.q,opts=shuffle([q[1],q[2],q[3],q[4]]);return{area:x.a,t:q[0],o:opts,c:opts.indexOf(q[1]),w:q[5],pick:-1};});
+  }
+  function start(id){
+    var a=BANK.filter(function(x){return x.id===id})[0];
+    S={id:id,name:a?a.name:'Mixed Challenge',qs:build(id),i:0,done:false,shown:false};
+    render();top();
+  }
+
+  function render(){
+    var q=S.qs[S.i],n=S.qs.length;root.textContent='';
+    var box=el('div','quiz-box');
+    var tp=el('div','quiz-top');tp.appendChild(el('span','','Question '+(S.i+1)+' of '+n));tp.appendChild(el('span','',q.area));box.appendChild(tp);
+    var bar=el('div','quiz-bar'),fill=document.createElement('i');fill.style.width=(S.i/n*100)+'%';bar.appendChild(fill);box.appendChild(bar);
+    box.appendChild(el('div','quiz-q',q.t));
+    var opts=[];
+    q.o.forEach(function(t,k){
+      var b=el('button','quiz-opt');b.type='button';b.appendChild(el('b','',String.fromCharCode(65+k)));b.appendChild(el('span','',t));
+      b.addEventListener('click',function(){answer(k);});box.appendChild(b);opts.push(b);
+    });
+    var fb=el('div');box.appendChild(fb);
+    var act=el('div','quiz-actions'),quit=el('button','quiz-btn ghost','Quit');quit.type='button';quit.addEventListener('click',home);act.appendChild(quit);box.appendChild(act);
+    root.appendChild(box);S.ui={opts:opts,fb:fb,act:act,fill:fill};
+  }
+  function answer(k){
+    var q=S.qs[S.i];if(q.pick>-1)return;q.pick=k;var u=S.ui;
+    u.opts.forEach(function(b,j){b.disabled=true;if(j===q.c)b.classList.add('ok');else if(j===k)b.classList.add('bad');});
+    u.fb.appendChild(el('div','quiz-why',(k===q.c?'✅ Correct. ':'❌ Not quite. ')+q.w));
+    var last=S.i===S.qs.length-1,nx=el('button','quiz-btn',last?'Finish →':'Next question →');nx.type='button';
+    nx.addEventListener('click',function(){if(last)finish();else{S.i++;render();}});
+    u.act.insertBefore(nx,u.act.firstChild);nx.focus();
+    u.fill.style.width=((S.i+1)/S.qs.length*100)+'%';
+  }
+
+  function finish(){
+    root.textContent='';var box=el('div','quiz-box quiz-score');
+    box.appendChild(el('div','lvl','🎉 All done!'));box.appendChild(el('p','','Your results are ready.'));
+    var b=el('button','quiz-btn','Show my score →');b.type='button';b.addEventListener('click',results);box.appendChild(b);root.appendChild(box);
+    S.done=true;top();
+    openSupport(null,{
+      title:'Your results are ready! 🎉',
+      message:"Before you see your score: SCM Atlas is free and independently built. If this assessment helped you learn, a coffee keeps new quizzes and tools coming.\n\nIt's totally optional, and your score is just one tap away.",
+      later:'Show my score →',after:results
+    });
+  }
+  function results(){
+    if(!S||S.shown)return;S.shown=true;
+    var n=S.qs.length,ok=S.qs.filter(function(q){return q.pick===q.c;}).length,p=Math.round(ok/n*100),L=level(p);
+    saveBest(S.id,p);root.textContent='';var box=el('div','quiz-box quiz-score');
+    box.appendChild(el('div','',S.name));box.lastChild.style.cssText='font-family:var(--mono);font-size:12px;color:var(--text2);margin-bottom:6px;';
+    box.appendChild(el('div','big',ok+' / '+n));box.appendChild(el('div','lvl',p+'% · '+L[0]));box.appendChild(el('p','',L[1]));
+    if(S.id==='mixed'){
+      var by={};S.qs.forEach(function(q){var r=by[q.area]||(by[q.area]=[0,0]);r[1]++;if(q.pick===q.c)r[0]++;});
+      var bk=el('div','quiz-bk');Object.keys(by).forEach(function(k){
+        var r=by[k],row=el('div'),bar=el('i'),s=document.createElement('s');s.style.width=(r[0]/r[1]*100)+'%';bar.appendChild(s);
+        row.appendChild(el('span','',k));row.appendChild(bar);row.appendChild(el('span','',r[0]+'/'+r[1]));bk.appendChild(row);});
+      box.appendChild(bk);
+    }
+    var act=el('div','quiz-actions');act.style.justifyContent='center';
+    function btn(t,g,fn){var x=el('button','quiz-btn'+(g?' ghost':''),t);x.type='button';x.addEventListener('click',function(){fn(x);});act.appendChild(x);}
+    btn('Retake',0,function(){start(S.id);});btn('Choose another area',1,home);
+    btn('Share my score',1,function(x){
+      var t='I scored '+ok+'/'+n+' ('+p+'%) on the SCM Atlas '+S.name+' assessment. Try it free: '+location.href.split('#')[0]+'#assessment';
+      if(navigator.share)navigator.share({text:t}).catch(function(){});
+      else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){x.textContent='Copied ✓';setTimeout(function(){x.textContent='Share my score';},1600);});
+    });
+    btn('☕ Support',1,function(x){openSupport(x);});
+    box.appendChild(act);
+    var wrong=S.qs.filter(function(q){return q.pick!==q.c;});
+    if(wrong.length){
+      var rv=el('div','quiz-rev');rv.appendChild(el('h4','','Review: '+wrong.length+' to revisit'));
+      wrong.forEach(function(q){
+        var d=document.createElement('details');d.appendChild(el('summary','',q.t));
+        var a=el('p');a.appendChild(el('span','r','Your answer: '+q.o[q.pick]));d.appendChild(a);
+        var c=el('p');c.appendChild(el('span','g','Correct: '+q.o[q.c]));d.appendChild(c);d.appendChild(el('p','',q.w));rv.appendChild(d);});
+      box.appendChild(rv);
+    }else box.appendChild(el('p','','Perfect score, no mistakes to review! 🏅'));
+    root.appendChild(box);top();
+  }
+  document.addEventListener('keydown',function(e){
+    if(!S||S.done||!S.ui||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(/^[1-4]$/.test(e.key)&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName)){var b=S.ui.opts[+e.key-1];if(b&&!b.disabled)b.click();}
+  });
+  home();
 })();
 </script>
 </body>
